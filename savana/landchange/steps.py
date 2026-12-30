@@ -246,9 +246,14 @@ def step_accuracy_sample(session: Session, years: list[int] = (2017, 2025), n_pe
                                                  session.drive_folder, ["year", "class_code", "pixels"])
     if task:
         tasks.append(task)
+    from ..accuracy.steps import sample_points_layer
+
+    vectors = sample_points_layer(session, blind, f"Accuracy sample{sfx} (blind, to label)",
+                                  f"{session.study_name}_hls_accuracy_sample{sfx}_points.geojson")
     return StepResult(message=(f"{n_per_class} random pixels per mapped class in {', '.join(map(str, yrs))}. "
-                               "Interpreters label the BLIND copy without seeing the map class."),
-                      tasks=tasks, tables={"strata_pixels": strata_path} if strata_path else {},
+                               "The points are on the map (without the map class). Interpreters label the BLIND "
+                               "copy without seeing the map class."),
+                      tasks=tasks, tables={"strata_pixels": strata_path} if strata_path else {}, vectors=vectors,
                       outputs={"accuracy_full_asset": full_id, "accuracy_blind_asset": blind_id,
                                "strata_csv": strata_path, "pixel_km2": 0.0009})
 
@@ -335,8 +340,24 @@ def step_labelling_app(session: Session, points_asset: str = "", n_labellers: in
     return _app(session, points_asset, n_labellers, theme="landchange")
 
 
-def step_accuracy(session: Session, labels_csv: str = "", full_csv: str = "", strata_csv: str = "") -> StepResult:
-    """Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014)."""
+def step_own_points(session: Session, points: str = "", class_field: str = "", year_field: str = "",
+                    year: int = 0, id_field: str = "", thin_days: int = 0) -> StepResult:
+    """Use your own reference points: read the class of the annual maps at each point."""
+    import ee
+
+    from ..accuracy.steps import step_own_points as _own
+
+    if not points:
+        raise ValueError("Give the points: an Earth Engine asset, a CSV with lon/lat, or a vector file.")
+    sfx = _suffix(thin_days)
+    stack = ee.Image(session.output(f"stack_asset{sfx}") or session.asset(f"hls_land_system_stack{sfx}"))
+    return _own(session, lambda y: stack.select(f"ls_{y}"), 30, "landchange", points, class_field, year_field,
+                year, id_field)
+
+
+def step_accuracy(session: Session, sample: str = "stratified", labels: str = "", full: str = "",
+                  strata_csv: str = "") -> StepResult:
+    """Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points."""
     from ..accuracy.steps import step_estimates
 
-    return step_estimates(session, labels_csv, strata_csv, full_csv, theme="landchange")
+    return step_estimates(session, labels, full, strata_csv, sample=sample, theme="landchange")

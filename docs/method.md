@@ -16,7 +16,7 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
     study name, the asset folder (`projects/<project>/assets/<study>`) and the
     Google Drive folder. Exports use the UTM zone of the study area.
 
-## Theme 1- Land systems (10 m) and their change (Paper 1)
+## Theme 1 — Land systems (10 m) and their change (Paper 1)
 
 | Step | What it does | Method (defaults) |
 |---|---|---|
@@ -24,11 +24,12 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
 | 2 Automatic labels (preview) | Shows where the open datasets agree on a land system | Canopy cover + Dynamic World annual mean probabilities + MERIT Hydro riparian zone (HAND ≤ 3 m, ≤ 100 m from streams draining ≥ 1 km²); label kept only if equal to the 3×3 majority. Core Woodland tree cover ≥ 0.40, Open Woodland ≥ 0.20, Anthropogenic p ≥ 0.35 |
 | 3 Classify the epochs | One random forest maps every epoch | 64 AlphaEarth embedding bands + 14 Sentinel-2 phenology bands (Cloud Score+ ≥ 0.60); points per land system × 20 embedding clusters (10 each, ≤ 200 per class and year) from 2017 and 2024; 300 trees; 3×3 majority. Epochs 2017, 2019, 2021, 2024 |
 | 4 Areas, change, RUE | Class areas, conservative change, transitions; structural vs rainfall-driven change | Conservative change: first two epochs agree, last two agree, and they differ. Rainfall use efficiency = NDVI integral / CHIRPS rain; CV < 0.15 = structural |
-| 5 Accuracy sample | Independent stratified random sample | 50 per mapped class, 2017 and 2024, ≥ 100 m from training points; 15 interpreters, every 4th point twice. FULL (with map class, private) and BLIND copies |
-| 6 Blind labelling app | Earth Engine app for the interpreters | Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown |
-| 7 Accuracy and areas | Overall/user's/producer's accuracy, error-adjusted areas, 95% CI | Olofsson et al. (2014); agreement on double-labelled points is reported |
+| 5 Accuracy sample | Independent stratified random sample, shown on the map (without the map class) | 50 per mapped class, 2017 and 2024, ≥ 100 m from training points; 15 interpreters, every 4th point twice. FULL (with map class, private) and BLIND assets |
+| 6 Blind labelling app | Earth Engine app for the interpreters | Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown. Labels are saved to the study's asset folder or exported to Drive |
+| 6b Or: your own reference points | Reads the map class at points you already have | Asset, CSV with lon/lat or vector file, with a class field (code or name) and the year |
+| 7 Accuracy and areas | Overall/user's/producer's accuracy, error-adjusted areas, 95% CI | Stratified sample: Olofsson et al. (2014); the FULL sample and mapped pixels come from step 5. Own points: sample-count accuracy, no areas. Agreement on double-labelled points is reported |
 
-## Theme 2- Annual change (30 m) and Intensity Analysis (Paper 2)
+## Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)
 
 | Step | What it does | Method (defaults) |
 |---|---|---|
@@ -38,18 +39,23 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
 | 4 Annual maps | One map per season, 2013–2025 | Random forest 300 trees, 7 variables per split; held-out check on 30 % of point groups; 3×3 majority; pixels mapped in every season |
 | 5 Transition matrices | Area from each class to each other class | Time points 2013, 2017, 2021, 2025 |
 | 6 Intensity Analysis | Interval, category and transition levels | Aldwaik & Pontius (2012); minimum hypothetical errors (Aldwaik & Pontius, 2013); if the 16-day run exists, its verdicts are compared |
-| 7 Accuracy sample | Independent stratified random sample | 30 per class in 2017 and 2025 (360 points) |
+| 7 Accuracy sample | Independent stratified random sample, shown on the map | 30 per class in 2017 and 2025 (360 points) |
 | 8 Blind labelling app | as in theme 1 | |
-| 9 Accuracy and areas | Olofsson et al. (2014) per year | |
+| 8b Or: your own reference points | as in theme 1, on the 30 m annual maps | |
+| 9 Accuracy and areas | as in theme 1 | |
 | 10 Hypothetical vs measured errors | Could map errors explain each category result? | Gains on the end-year map, losses on the start-year map; commission = 100 − UA, omission = 100 − PA |
 | 11 Independent evidence: sample | Points in four strata: stable; changed in both runs; every-image only; 16-day only | Needs steps 2–4 run with *Images used* = 0 and = 16. Dynamic World woody and anthropogenic probability, Sentinel-1 VH (dry season), Hansen loss; 1 500 points per stratum |
 | 12 Independent evidence: analysis | Share of mapped change supported by data the classifier never used | ≥ 2 of 4 indicators beyond the 5th/95th percentile of stable points (Hansen loss counts as one); single-run strata scaled between the stable and changed-in-both rates; 1 000 bootstrap draws. A separate woody-loss rule (≥ 2 of 3, 10th percentile) is reported too |
+
+**Training labels for Kogyae.** Paper 2 took its training labels from the
+earlier 10 m maps (Model D, `projects/ee-desmond/assets/Kogyae/land_system_{year}`),
+not from the Paper 1 v5 maps. To reproduce Paper 2, give that pattern in step 1.
 
 **Robustness run.** Steps 2–5 take *Images used*: `0` = every clear image
 (main run), `16` = at most one clear image per 16 days. Outputs of the second
 run end in `_thin16`.
 
-## Theme 3- Rainfall products
+## Theme 3 — Rainfall products
 
 One step validates CHIRPS, ERA5-Land, GPM IMERG, MERRA-2, PERSIANN-CDR and
 TerraClimate against gauges per ecological zone (bias, correlation, RMSE, KGE,

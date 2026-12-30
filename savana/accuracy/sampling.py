@@ -63,8 +63,13 @@ def stratified_sample(maps: dict[int, object], region, scale: float, n_per_class
                  "map_class": f.get("map_class"), "lon": xy.get(0), "lat": xy.get(1)}
         if n_labellers:
             props["labeller_1"] = i.mod(n_labellers).add(1)
-            props["labeller_2"] = ee.Number(ee.Algorithms.If(i.mod(double_every).eq(0),
-                                                             i.add(7).mod(n_labellers).add(1), 0))
+            if n_labellers > 1 and double_every:
+                # second interpreter: a fixed offset that is never the first one (7, as in Script 2)
+                offset = 7 if 7 % n_labellers else 1
+                props["labeller_2"] = ee.Number(ee.Algorithms.If(i.mod(double_every).eq(0),
+                                                                 i.add(offset).mod(n_labellers).add(1), 0))
+            else:
+                props["labeller_2"] = 0
         return ee.Feature(f.geometry(), props)
 
     full = ee.FeatureCollection(ee.List.sequence(0, raw.size().subtract(1)).map(make))

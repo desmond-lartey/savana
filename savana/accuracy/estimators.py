@@ -166,3 +166,31 @@ def accuracy_tables(labels: pd.DataFrame, strata: pd.DataFrame, codes, names, pi
         cnt = strata[strata["year"] == y].set_index("class_code")["pixels"].reindex(codes).fillna(0).values
         out[int(y)] = olofsson(s[map_col], s[ref_col], cnt, codes, names, pixel_km2)
     return out
+
+
+def sample_counts_accuracy(map_class, ref_class, codes=None, names=None) -> AccuracyResult:
+    """Accuracy from the sample counts only, for reference points that are not a stratified random sample.
+
+    Overall, user's and producer's accuracy are computed from the error matrix
+    of the points as they are (each point counts once). The confidence interval
+    of the overall accuracy assumes simple random sampling. No area estimates:
+    without a known sampling design they would be biased.
+    """
+    codes = list(codes or sorted(set(map(int, map_class)) | set(map(int, ref_class))))
+    names = list(names or [str(c) for c in codes])
+    k = len(codes)
+    idx = {c: i for i, c in enumerate(codes)}
+    n = np.zeros((k, k))
+    for mc, rc in zip(map_class, ref_class):
+        if int(mc) in idx and int(rc) in idx:
+            n[idx[int(mc)], idx[int(rc)]] += 1
+    tot = n.sum()
+    ni, nj = n.sum(1), n.sum(0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        oa = np.trace(n) / tot if tot else np.nan
+        ua, pa = np.diag(n) / ni, np.diag(n) / nj
+        v_oa = oa * (1 - oa) / max(tot - 1, 1)
+        v_ua, v_pa = ua * (1 - ua) / np.maximum(ni - 1, 1), pa * (1 - pa) / np.maximum(nj - 1, 1)
+    nan = np.full(k, np.nan)
+    cls = _class_table(codes, names, ni, nan, ua, v_ua, pa, v_pa, nan, nan)
+    return AccuracyResult(100 * oa, 196 * np.sqrt(v_oa), n.astype(int), n / tot if tot else n, cls)

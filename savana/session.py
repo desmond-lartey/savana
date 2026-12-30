@@ -26,6 +26,7 @@ class StepResult:
         layers: Map layers ``{"name", "url", "legend"|"vis", "kind"}`` (XYZ tiles).
         tasks: Earth Engine export tasks started ``{"id", "description", "target"}``.
         files: Name → path of other files (figures, scripts, workbooks).
+        vectors: Name → local GeoJSON of points or polygons to add as vector layers.
         outputs: Values later steps need (asset IDs, years …), stored in the session.
     """
 
@@ -34,6 +35,7 @@ class StepResult:
     layers: list[dict[str, Any]] = field(default_factory=list)
     tasks: list[dict[str, Any]] = field(default_factory=list)
     files: dict[str, str] = field(default_factory=dict)
+    vectors: dict[str, str] = field(default_factory=dict)
     outputs: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

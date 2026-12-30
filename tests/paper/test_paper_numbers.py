@@ -38,8 +38,8 @@ def session(tmp_path_factory):
 
 def test_accuracy(session):
     wd = Path(session.workdir)
-    res = run_step("landchange.accuracy", session, labels_csv=str(wd / "labels.csv"),
-                   full_csv=str(wd / "full.csv"), strata_csv=str(wd / "strata.csv"))
+    res = run_step("landchange.accuracy", session, labels=str(wd / "labels.csv"),
+                   full=str(wd / "full.csv"), strata_csv=str(wd / "strata.csv"))
     oa = res.outputs["overall_accuracy"]
     assert oa["2017"] == pytest.approx([87.3, 6.1], abs=0.06)
     assert oa["2025"] == pytest.approx([89.5, 5.1], abs=0.06)

@@ -1,4 +1,4 @@
-"""Theme 1- land-system classification and change (Paper 1)."""
+"""Theme 1 — land-system classification and change (Paper 1)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ THEME = Theme(
     description=("Six savanna land systems mapped at 10 m from Google satellite embeddings and Sentinel-2 "
                  "phenology, trained on automatic (weak) labels, for several epochs; then class areas, change, "
                  "transitions and a rainfall-use-efficiency test of whether change is structural."),
-    reference=("Paper 1- Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve "
+    reference=("Paper 1 — Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve "
                "Land System Classification and Change Detection in Savanna Protected Areas. In revision."),
     steps=[
         study_area_step("landsystems"),
@@ -94,15 +94,35 @@ THEME = Theme(
             outputs="JavaScript file to paste in the Earth Engine Code Editor.",
             requires=["landsystems.accuracy_sample"]),
         Step(
+            id="landsystems.own_points", number="6b", title="Or: your own reference points",
+            summary="Use reference points you already have (field data, another project) instead of, or besides, the sample.",
+            method=("The map class is read at each point (10 m maps). Points can be an Earth Engine asset, a CSV with "
+                    "lon/lat, or a vector file, with a field holding the reference class (code 1–6 or class name) "
+                    "and the year. If the points are not a stratified random sample of the map, the accuracy step "
+                    "reports sample-count accuracy and no area estimates."),
+            run=f"{M}:step_own_points",
+            params=[Param("points", "Reference points", "file", "", "Asset ID, CSV with lon/lat, or GeoJSON/Shapefile/GeoPackage"),
+                    Param("class_field", "Class field", "str", "", "Empty = ref_class, ref_code, class or landSystem"),
+                    Param("year_field", "Year field", "str", "", "Field with the year of each point"),
+                    Param("year", "…or one year for all points", "int", 0),
+                    Param("id_field", "Point ID field", "str", "", "Empty = numbered R0001 …"), Param("tag", "Version tag", "str", "v5")],
+            outputs="Map layer of the points; labels and map class (CSV) for the accuracy step.",
+            requires=["landsystems.classify"]),
+        Step(
             id="landsystems.accuracy", number="7", title="Accuracy and area estimates",
-            summary="Overall, user's and producer's accuracy and error-adjusted areas with 95% intervals.",
-            method="Stratified estimators of Olofsson et al. (2014), per year.",
+            summary="Overall, user's and producer's accuracy, and error-adjusted areas with 95% intervals.",
+            method=("Stratified sample (steps 5–6): estimators of Olofsson et al. (2014), per year, with areas. "
+                    "Own points (step 6b): accuracy from the sample counts, without areas. The FULL sample and "
+                    "the mapped pixels are taken from step 5 automatically."),
             run=f"{M}:step_accuracy", earth_engine=False,
-            params=[Param("labels_csv", "Interpreters' CSVs (file or folder)", "file", ""),
-                    Param("full_csv", "FULL sample CSV (with map class)", "file", ""),
+            params=[Param("sample", "Reference data", "choice", "stratified", choices=["stratified", "own points"]),
+                    Param("labels", "Labels: CSV, folder or asset", "file", "",
+                          "Interpreters' CSVs (file or folder) or an asset/asset folder with the saved labels; "
+                          "empty for own points"),
+                    Param("full", "FULL sample (CSV or asset)", "file", "", "Empty = the asset of step 5"),
                     Param("strata_csv", "Mapped pixels per class (CSV)", "file", "", "Empty = from step 5")],
             outputs="Accuracy workbook (error matrices, class accuracies, areas).",
-            requires=["landsystems.labelling_app"]),
+            requires=["landsystems.accuracy_sample"]),
     ],
 )
 

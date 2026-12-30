@@ -40,7 +40,23 @@ VENV_DIR = os.path.join(CACHE_DIR, f"venv_{PYTHON_VERSION}")
 # agent (GeoAgent with the OpenAI, Anthropic and Gemini providers; skipped
 # automatically by pip on Python < 3.11).
 SAVANA_EXTRAS = "rainfall,agent"
-SAVANA_INSTALL_SPEC = f"savana[{SAVANA_EXTRAS}]>=0.2"
+
+
+def _plugin_version() -> str:
+    """Version of this plugin (metadata.txt); the savana package must be at least this version."""
+    try:
+        meta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "metadata.txt")
+        with open(meta, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("version="):
+                    return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return "0.2.0"
+
+
+PLUGIN_VERSION = _plugin_version()
+SAVANA_INSTALL_SPEC = f"savana[{SAVANA_EXTRAS}]>={PLUGIN_VERSION}"
 
 MARKER_FILE = os.path.join(VENV_DIR, "savana_installed.txt")
 
@@ -57,7 +73,7 @@ def detect_local_source() -> str:
 
     When the plugin is run from a repo (copied or symlinked out of
     ``<repo>/qgis_plugin/savana_qgis``), the repo root is simply a few
-    levels up from this file- so there's no need to ask the developer
+    levels up from this file — so there's no need to ask the developer
     to type a path they've already implied by where the plugin lives.
 
     ``os.path.realpath`` matters here: QGIS imports the plugin through
@@ -66,7 +82,7 @@ def detect_local_source() -> str:
 
     Returns the repo root (a directory holding both ``pyproject.toml``
     and a ``savana/`` package dir), or "" when the plugin isn't running
-    from a source tree- which is the normal end-user case, where
+    from a source tree — which is the normal end-user case, where
     installs should come from PyPI.
     """
     here = os.path.dirname(os.path.realpath(__file__))
@@ -112,7 +128,7 @@ def set_local_source_path(path: str) -> None:
 def resolve_install_spec(spec: Optional[str] = None) -> Tuple[list, str]:
     """Work out what pip should actually install.
 
-    Returns ``(pip_args, description)``- either a normal PyPI install
+    Returns ``(pip_args, description)`` — either a normal PyPI install
     of ``savana[rainfall,agent]``, or an editable install of a local source
     tree when a developer path is configured.
     """
@@ -120,7 +136,7 @@ def resolve_install_spec(spec: Optional[str] = None) -> Tuple[list, str]:
     if local:
         target = f"{local}[{SAVANA_EXTRAS}]"
         return ["install", "-e", target], f"local source (editable): {local}"
-    return ["install", spec or SAVANA_INSTALL_SPEC], spec or SAVANA_INSTALL_SPEC
+    return ["install", "--upgrade", spec or SAVANA_INSTALL_SPEC], spec or SAVANA_INSTALL_SPEC
 
 
 def _log(message: str, level=None) -> None:
@@ -495,12 +511,16 @@ def get_venv_status() -> Tuple[bool, str]:
             return False, ("The environment was made with a QGIS version that is no longer installed. "
                            "Click 'Install / Repair environment' to rebuild it.")
         return False, "savana is not installed in the environment. Click 'Install / Repair environment'."
+    def _v(text):
+        return tuple(int(x) for x in text.split(".")[:3] if x.isdigit())
+
     try:
-        too_old = tuple(int(x) for x in version.split(".")[:2]) < (0, 2)
+        too_old = _v(version) < _v(PLUGIN_VERSION) and not get_local_source_path()
     except ValueError:
         too_old = False
     if too_old:
-        return False, f"Old savana {version} in the environment. Click 'Install / Repair environment'."
+        return False, (f"savana {version} is older than this plugin ({PLUGIN_VERSION}). "
+                       "Click 'Install / Repair environment' to update it.")
     return True, f"Savana environment is ready (savana {version})."
 
 

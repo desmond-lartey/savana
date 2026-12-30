@@ -3,7 +3,7 @@ name=Savana
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 description=Map savanna land systems and their change with Google Earth Engine, step by step as in the published methods, with an AI assistant (GeoAgent).
-version=0.2.0
+version=0.2.1
 author=Desmond Lartey, Paul Aplin, Esther Amoako
 email=larteydesmond3@gmail.com
 
@@ -14,7 +14,7 @@ about=Savana runs the savana Python package from QGIS. Work is organised in them
     2. Annual change (30 m): Harmonized Landsat Sentinel-2 + CCDC annual maps, Intensity Analysis with hypothetical errors, accuracy, a 16-day robustness run and corroboration with independent data.
     3. Rainfall products: validation of global precipitation products against gauges.
 
-    Methods: Paper 1- Lartey, Aplin & Amoako, "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas" (in revision); Paper 2- Lartey, Aplin & Amoako, annual HLS-CCDC land-system change and Intensity Analysis, 2013–2025 (in revision).
+    Methods: Paper 1 — Lartey, Aplin & Amoako, "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas" (in revision); Paper 2 — Lartey, Aplin & Amoako, annual HLS-CCDC land-system change and Intensity Analysis, 2013–2025 (in revision).
 
     Add-on packages can register further themes (e.g. wildfire, climate); they appear in the Workflow panel automatically.
 
@@ -36,6 +36,11 @@ deprecated=False
 server=False
 
 changelog=
+    0.2.1
+        - Accuracy samples shown on the map; optional step for your own reference points
+        - Accuracy step reads the sample automatically; labels from CSVs or Earth Engine assets
+        - Detects and rebuilds a broken environment (e.g. after a QGIS upgrade)
+        - Fixed "add to project" / "open" links for result tables
     0.2.0
         - Rebuilt around themes and numbered steps that follow the published methods (land systems at 10 m; annual HLS-CCDC change and Intensity Analysis; rainfall products)
         - Workflow panel generated from the savana registry, so add-on themes appear automatically

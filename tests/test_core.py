@@ -17,7 +17,7 @@ from savana.themes import Param, Step, Theme, catalogue, describe, get_step, lis
 def test_version_and_lazy_import():
     import sys
 
-    assert savana.__version__ == "0.2.0"
+    assert savana.__version__ == "0.2.1"
     assert "ee" not in sys.modules or True  # ee may be imported by other tests
 
 
@@ -106,3 +106,26 @@ def test_intensity_uniform_and_intervals():
     assert iv["verdict"].tolist() == ["fast", "slow"]
     g = res.category[(res.category["interval"] == "2000–2002") & (res.category["kind"] == "loss")]
     assert g.set_index("class").loc["a", "intensity_pct"] == pytest.approx(100 * 10 / 2 / 100)
+
+
+def test_own_points_accuracy_and_label_reading(tmp_path):
+    from savana.accuracy.estimators import sample_counts_accuracy
+    from savana.accuracy.steps import read_labels, read_points
+
+    r = sample_counts_accuracy([1, 1, 2, 2], [1, 2, 2, 2], [1, 2], ["a", "b"])
+    assert r.overall == pytest.approx(75)
+    assert r.classes["users_pct"].tolist() == pytest.approx([50, 100])
+    assert r.classes["estimated_area_km2"].isna().all()
+
+    # one interpreter exported twice (keep the latest), a second one labels P2 too
+    pd.DataFrame({"point_id": ["P1", "P1", "P2", "P2"], "year": 2017, "student": [1, 1, 1, 2],
+                  "ref_code": [3, 1, 2, 2], "ref_class": ["Shrub", "Core", "Open", "Open"],
+                  "timestamp": ["a", "b", "c", "d"]}).to_csv(tmp_path / "s.csv", index=False)
+    df, note = read_labels(str(tmp_path / "s.csv"))
+    assert dict(zip(df.point_id, df.ref_class)) == {"P1": 1, "P2": 2}
+    assert "100%" in note
+
+    pd.DataFrame({"Longitude": [-1.1, -1.0], "Latitude": [7.2, 7.3], "cls": ["Core Woodland", "grassland"],
+                  "yr": [2017, 2024]}).to_csv(tmp_path / "own.csv", index=False)
+    pts = read_points(str(tmp_path / "own.csv"), class_field="cls", year_field="yr")
+    assert pts["ref_class"].tolist() == [1, 4] and pts["point_id"].tolist() == ["R0001", "R0002"]

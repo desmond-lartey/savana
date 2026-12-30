@@ -161,10 +161,16 @@ def step_accuracy_sample(session: Session, sample_years: list[int] = (2017, 2024
                                                  session.drive_folder, ["year", "class_code", "pixels"])
     if task:
         tasks.append(task)
+    from ..accuracy.steps import sample_points_layer
+
+    vectors = sample_points_layer(session, blind, "Accuracy sample (blind, to label)",
+                                  f"{session.study_name}_accuracy_sample_{tag}_points.geojson")
     return StepResult(
-        message=("Sample drawn with the mapped classes as strata, away from the training points. Share only the "
-                 "BLIND asset with the interpreters; keep FULL private."),
-        tasks=tasks, tables={"strata_pixels": strata_path} if strata_path else {},
+        message=(f"{n_per_class} points per mapped class and year, away from the training points"
+                 + (f", spread over {n_labellers} interpreter(s)" if n_labellers else "") + ". The points are on "
+                 "the map (without the map class). Share only the BLIND asset with the interpreters; keep FULL "
+                 "private."),
+        tasks=tasks, tables={"strata_pixels": strata_path} if strata_path else {}, vectors=vectors,
         outputs={"accuracy_full_asset": full_id, "accuracy_blind_asset": blind_id, "strata_csv": strata_path,
                  "pixel_km2": 0.0001})
 
@@ -176,8 +182,22 @@ def step_labelling_app(session: Session, points_asset: str = "", n_labellers: in
     return _app(session, points_asset, n_labellers, theme="landsystems")
 
 
-def step_accuracy(session: Session, labels_csv: str = "", full_csv: str = "", strata_csv: str = "") -> StepResult:
-    """Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014)."""
+def step_own_points(session: Session, points: str = "", class_field: str = "", year_field: str = "",
+                    year: int = 0, id_field: str = "", tag: str = "v5") -> StepResult:
+    """Use your own reference points (field data, another project): read the map class at each point."""
+    import ee
+
+    from ..accuracy.steps import step_own_points as _own
+
+    if not points:
+        raise ValueError("Give the points: an Earth Engine asset, a CSV with lon/lat, or a vector file.")
+    return _own(session, lambda y: ee.Image(_map_assets(session, [y], tag)[y]), 10, "landsystems",
+                points, class_field, year_field, year, id_field)
+
+
+def step_accuracy(session: Session, sample: str = "stratified", labels: str = "", full: str = "",
+                  strata_csv: str = "") -> StepResult:
+    """Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points."""
     from ..accuracy.steps import step_estimates
 
-    return step_estimates(session, labels_csv, strata_csv, full_csv, theme="landsystems")
+    return step_estimates(session, labels, full, strata_csv, sample=sample, theme="landsystems")

@@ -1,6 +1,6 @@
 // ====================================================================
-// SCRIPT 3- STUDENT REFERENCE-LABELLING APP (blind)
-// savana- reference labelling app (Paper 1, Script 3) | study: {{STUDY}}
+// SCRIPT 3 — STUDENT REFERENCE-LABELLING APP (blind)
+// savana — reference labelling app (Paper 1, Script 3) | study: {{STUDY}}
 //
 // Each student opens this script in the Earth Engine Code Editor, presses
 // Run, picks their student number, and labels their assigned points.
@@ -14,12 +14,13 @@
 //   3. Optional: the NDVI chart for that year.
 //   4. Choose the class that covers MOST of the yellow square, a confidence,
 //      and press "Save & next". Add a note if unsure.
-//   5. Every ~20 points: press "Export my labels → Drive" (or copy the CSV).
+//   5. Every ~20 points: press "Save my labels → asset" or "Export my labels → Drive" (or copy the CSV).
 //      To continue later, paste your CSV into "Resume" and click Load.
 // ====================================================================
 
 var POINTS_ASSET = '{{POINTS_ASSET}}';
 var N_STUDENTS   = {{N_LABELLERS}};
+var LABELS_FOLDER = '{{LABELS_FOLDER}}';   // asset folder for 'Save to asset' (needs write access)
 var CS_MIN       = 0.60;
 var DRY = {startMonth: 12, endMonth: 3};    // 1 Dec (Y-1) – 1 Mar (Y)
 var WET = {startMonth: 6,  endMonth: 10};   // 1 Jun – 1 Oct (Y)
@@ -122,10 +123,11 @@ var chartBox = ui.Panel();
 panel.add(showChart); panel.add(chartBox);
 
 panel.add(ui.Label('Save your work', S.head));
-var csvBox = ui.Textbox({placeholder: 'Your CSV appears here- copy it somewhere safe', style: {width: '420px'}});
+var csvBox = ui.Textbox({placeholder: 'Your CSV appears here — copy it somewhere safe', style: {width: '420px'}});
 panel.add(ui.Panel([
   ui.Button('Show CSV', function() { csvBox.setValue(toCSV()); }),
-  ui.Button('Export my labels → Drive', exportDrive)
+  ui.Button('Export my labels → Drive', exportDrive),
+  ui.Button('Save my labels → asset', exportAsset)
 ], ui.Panel.Layout.flow('horizontal')));
 panel.add(csvBox);
 var resumeBox = ui.Textbox({placeholder: 'Resume: paste your saved CSV, then Load', style: {width: '420px'}});
@@ -224,6 +226,24 @@ function toCSV() {
     rows.push([p.point_id, p.year, p.lat, p.lon, student, L.code, nameOf(L.code), L.conf, L.note, L.t].join(','));
   });
   return rows.join('\n');
+}
+
+function myLabelFeatures() {
+  return MINE.filter(function(p) { return LABELS[p.point_id]; }).map(function(p) {
+    var L = LABELS[p.point_id];
+    return ee.Feature(ee.Geometry.Point([p.lon, p.lat]), {point_id: p.point_id, year: p.year,
+      student: student, ref_code: L.code, ref_class: nameOf(L.code), confidence: L.conf, note: L.note, timestamp: L.t});
+  });
+}
+
+function exportAsset() {
+  if (!LABELS_FOLDER) { msg.setValue('No asset folder set: use Export → Drive.'); return; }
+  var stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+  Export.table.toAsset({collection: ee.FeatureCollection(myLabelFeatures()),
+    description: '{{STUDY}}_labels_student_' + student,
+    assetId: LABELS_FOLDER + '/{{STUDY}}_labels_student_' + student + '_' + stamp});
+  msg.setValue('Export task created: open the Tasks tab (top right) and press RUN. Your labels are then saved in ' +
+    LABELS_FOLDER + ' (each save is a new table; the newest label of each point is used).');
 }
 
 function exportDrive() {

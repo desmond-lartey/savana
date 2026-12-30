@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+- Accuracy samples are shown on the QGIS map (points without the map class).
+- New optional step "your own reference points" in both themes: the map class is read at your points;
+  the accuracy step then reports sample-count accuracy (no area estimates).
+- The accuracy step reads the FULL sample and the mapped pixels automatically; labels can be CSVs, a
+  folder, or Earth Engine assets (the labelling app can now save labels to the study's asset folder).
+- With one interpreter, no point is assigned twice to the same person.
+- QGIS: "add to project", "open" and "show in folder" links work on Windows paths.
+
 ## 0.2.0
 
 A rebuild around the methods of the two papers.

@@ -1,4 +1,4 @@
-"""Theme 2- annual land-system maps (30 m, HLS + CCDC) and Intensity Analysis (Paper 2)."""
+"""Theme 2 — annual land-system maps (30 m, HLS + CCDC) and Intensity Analysis (Paper 2)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ THEME = Theme(
                  "43 segment features classify each season (April–March) into the six land systems. "
                  "Intensity Analysis then tests where change is fast, active or targeted, and whether map "
                  "errors could explain it. A 16-day run and independent evidence check the result."),
-    reference=("Paper 2- Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna "
+    reference=("Paper 2 — Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna "
                "protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision."),
     steps=[
         study_area_step("landchange"),
@@ -30,7 +30,8 @@ THEME = Theme(
                     "each with a random group value for a grouped 70/30 check."),
             run=f"{M}:step_training_points",
             params=[Param("label_maps", "10 m label maps", "str", "",
-                          "Asset pattern with {year}; empty = maps of theme 1 in this session"),
+                          "Asset pattern with {year}; empty = maps of theme 1 in this session. "
+                          "Paper 2 (Kogyae) used projects/ee-desmond/assets/Kogyae/land_system_{year}"),
                     Param("label_years", "Label years", "years", [2019, 2021, 2024]),
                     Param("points_per_class", "Points per class", "int", 200),
                     Param("exclude_assets", "Keep away from (assets)", "str", "",
@@ -106,14 +107,34 @@ THEME = Theme(
                     Param("n_labellers", "Interpreters", "int", 1)],
             outputs="JavaScript file for the Earth Engine Code Editor.", requires=["landchange.accuracy_sample"]),
         Step(
+            id="landchange.own_points", number="8b", title="Or: your own reference points",
+            summary="Use reference points you already have (field data, another project) instead of, or besides, the sample.",
+            method=("The map class is read at each point (30 m annual maps). Points can be an Earth Engine asset, a CSV with "
+                    "lon/lat, or a vector file, with a field holding the reference class (code 1–6 or class name) "
+                    "and the year. If the points are not a stratified random sample of the map, the accuracy step "
+                    "reports sample-count accuracy and no area estimates."),
+            run=f"{M}:step_own_points",
+            params=[Param("points", "Reference points", "file", "", "Asset ID, CSV with lon/lat, or GeoJSON/Shapefile/GeoPackage"),
+                    Param("class_field", "Class field", "str", "", "Empty = ref_class, ref_code, class or landSystem"),
+                    Param("year_field", "Year field", "str", "", "Field with the year of each point"),
+                    Param("year", "…or one year for all points", "int", 0),
+                    Param("id_field", "Point ID field", "str", "", "Empty = numbered R0001 …"), THIN],
+            outputs="Map layer of the points; labels and map class (CSV) for the accuracy step.",
+            requires=["landchange.annual_maps"]),
+        Step(
             id="landchange.accuracy", number="9", title="Accuracy and area estimates",
-            summary="Overall, user's and producer's accuracy and error-adjusted areas with 95% intervals.",
-            method="Stratified estimators of Olofsson et al. (2014), per year.",
+            summary="Overall, user's and producer's accuracy, and error-adjusted areas with 95% intervals.",
+            method=("Stratified sample (steps 7–8): estimators of Olofsson et al. (2014), per year, with areas. "
+                    "Own points (step 8b): accuracy from the sample counts, without areas. The FULL sample and "
+                    "the mapped pixels are taken from step 7 automatically."),
             run=f"{M}:step_accuracy", earth_engine=False,
-            params=[Param("labels_csv", "Interpreters' CSVs (file or folder)", "file", ""),
-                    Param("full_csv", "FULL sample CSV (with map class)", "file", ""),
+            params=[Param("sample", "Reference data", "choice", "stratified", choices=["stratified", "own points"]),
+                    Param("labels", "Labels: CSV, folder or asset", "file", "",
+                          "Interpreters' CSVs (file or folder) or an asset/asset folder with the saved labels; "
+                          "empty for own points"),
+                    Param("full", "FULL sample (CSV or asset)", "file", "", "Empty = the asset of step 7"),
                     Param("strata_csv", "Mapped pixels per class (CSV)", "file", "", "Empty = from step 7")],
-            outputs="Accuracy workbook.", requires=["landchange.labelling_app"]),
+            outputs="Accuracy workbook.", requires=["landchange.accuracy_sample"]),
         Step(
             id="landchange.hypothetical_errors", number="10", title="Could map errors explain the results?",
             summary="Compares each category result's minimum hypothetical error with the measured map error.",

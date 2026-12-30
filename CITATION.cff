@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use savana, please cite the software and the papers below."
 title: "savana: savanna land systems, their change and conservation planning"
-version: 0.2.0
+version: 0.2.1
 license: MIT
 repository-code: "https://github.com/desmond-lartey/savana"
 authors:

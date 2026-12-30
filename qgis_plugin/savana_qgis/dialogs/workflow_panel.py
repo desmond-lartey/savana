@@ -60,6 +60,7 @@ class WorkflowDockWidget(QDockWidget):
         self._step = None
         self._widgets: dict = {}
         self._thread = self._worker = None
+        self._links: list = []
 
         sc = PanelScaffold("Savana workflow",
                            "Pick a theme and run its steps in order. Each step follows the method of the paper "
@@ -342,16 +343,26 @@ class WorkflowDockWidget(QDockWidget):
         if added:
             parts.append("<p><b>Map layers added</b> (Earth Engine previews, refresh by running again): "
                          + html.escape(", ".join(added)) + "</p>")
+        self._links = []
+
+        def link(kind, path, text):
+            self._links.append((kind, path))
+            return f'<a href="savana:{len(self._links) - 1}">{html.escape(text)}</a>'
+
+        vectors = result.get("vectors", {})
+        shown = [n for n, path in vectors.items() if layers.add_vector(path, n, sub)]
+        if shown:
+            parts.append("<p><b>Point layers added:</b> " + html.escape(", ".join(shown)) + "</p>")
         tables = result.get("tables", {})
         if tables:
-            parts.append("<p><b>Tables:</b><br>" + "<br>".join(
-                f'{html.escape(k)}: <a href="table:{html.escape(v)}">add to project</a> · '
-                f'<a href="file:{html.escape(v)}">open</a>' for k, v in tables.items()) + "</p>")
+            parts.append("<p><b>Tables</b> (added to the project as tables without geometry):<br>" + "<br>".join(
+                f"{html.escape(k)}: {link('table', v, 'add to project')} · {link('file', v, 'open')} · "
+                f"{link('folder', v, 'show in folder')}" for k, v in tables.items()) + "</p>")
         files = result.get("files", {})
         if files:
             parts.append("<p><b>Files:</b><br>" + "<br>".join(
-                f'<a href="file:{html.escape(v)}">{html.escape(os.path.basename(v))}</a>' for v in files.values())
-                + "</p>")
+                f"{link('file', v, os.path.basename(v))} · {link('folder', v, 'show in folder')}"
+                for v in files.values()) + "</p>")
         tasks = result.get("tasks", [])
         if tasks:
             parts.append("<p><b>Earth Engine tasks started:</b><br>" + "<br>".join(
@@ -362,12 +373,19 @@ class WorkflowDockWidget(QDockWidget):
         self.step_list.setCurrentRow(row)
 
     def _on_link(self, url: QUrl):
-        s = url.toString()
-        if s.startswith("table:"):
-            path = s[len("table:"):]
-            layers.add_table(path, subgroup="Tables")
-        elif s.startswith("file:"):
-            QDesktopServices.openUrl(QUrl.fromLocalFile(s[len("file:"):]))
+        # Links carry an index, not the path: Windows paths do not survive as URLs.
+        try:
+            kind, path = self._links[int(url.toString().split(":", 1)[1])]
+        except (ValueError, IndexError, AttributeError):
+            return
+        if kind == "table":
+            ok = layers.add_table(path, subgroup="Tables")
+            set_status(self.status, f"Added table {os.path.basename(path)} (Layers → Savana → Tables; open its "
+                       "attribute table)." if ok else f"Could not add {path}", "ok" if ok else "error")
+        elif kind == "file":
+            QDesktopServices.openUrl(QUrl.fromLocalFile(path))
+        elif kind == "folder":
+            QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(path)))
 
     def _on_tasks(self):
         if not self._ready():
