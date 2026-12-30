@@ -213,7 +213,14 @@ def create_venv(
     log = log_callback or _log
 
     if venv_exists(venv_dir):
-        return True, "Virtual environment already exists."
+        version, err = _savana_version(venv_dir)
+        if version is not None or "No module named" in err:
+            return True, "Virtual environment already exists."
+        # The Python this venv was built from is gone (e.g. QGIS was upgraded): rebuild it.
+        log("The existing environment cannot start (" + err[:120] + "); rebuilding it ...")
+        ok, msg = remove_venv(venv_dir)
+        if not ok:
+            return False, msg
 
     os.makedirs(os.path.dirname(venv_dir), exist_ok=True)
     system_python = _get_system_python()
@@ -466,13 +473,35 @@ def create_venv_and_install(
     return True, msg
 
 
+def _savana_version(venv_dir: Optional[str] = None) -> Tuple[Optional[str], str]:
+    """Run the venv's Python and return (savana version or None, error text)."""
+    try:
+        r = subprocess.run([get_venv_python_path(venv_dir), "-c", "import savana; print(savana.__version__)"],
+                           capture_output=True, text=True, timeout=90, **_subprocess_kwargs())
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return None, str(exc)
+    if r.returncode != 0:
+        return None, (r.stderr or r.stdout).strip()[-300:]
+    return r.stdout.strip().splitlines()[-1], ""
+
+
 def get_venv_status() -> Tuple[bool, str]:
-    """Quick readiness check for the UI: (ready, human-readable status)."""
+    """Readiness check for the UI: (ready, human-readable status)."""
     if not venv_exists():
-        return False, "Not installed. Click 'Install environment' to set up savana."
-    if not os.path.isfile(MARKER_FILE):
-        return False, "Environment exists but savana isn't confirmed installed."
-    return True, "Savana environment is ready."
+        return False, "Not installed. Click 'Install / Repair environment' to set up savana."
+    version, err = _savana_version()
+    if version is None:
+        if "No module named" not in err:
+            return False, ("The environment was made with a QGIS version that is no longer installed. "
+                           "Click 'Install / Repair environment' to rebuild it.")
+        return False, "savana is not installed in the environment. Click 'Install / Repair environment'."
+    try:
+        too_old = tuple(int(x) for x in version.split(".")[:2]) < (0, 2)
+    except ValueError:
+        too_old = False
+    if too_old:
+        return False, f"Old savana {version} in the environment. Click 'Install / Repair environment'."
+    return True, f"Savana environment is ready (savana {version})."
 
 
 def remove_venv(venv_dir: Optional[str] = None) -> Tuple[bool, str]:
