@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import importlib
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 __author__ = "Desmond Lartey, Paul Aplin, Esther Amoako"
 
 _LAZY = {

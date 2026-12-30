@@ -3,7 +3,7 @@ name=Savana
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 description=Map savanna land systems and their change with Google Earth Engine, step by step, with an AI assistant.
-version=0.2.1
+version=0.2.2
 author=Desmond Lartey, Paul Aplin, Esther Amoako
 email=larteydesmond3@gmail.com
 
