@@ -1,0 +1,79 @@
+"""Plugin settings (QSettings group "Savana/") and API-key lookup.
+
+API keys are looked up in this order and passed to the worker process only
+through its environment (never on a command line, never written to the
+study folder):
+
+1. the environment QGIS was started with (``ANTHROPIC_API_KEY`` …);
+2. keys saved by the OpenGeoAgent plugin (``OpenGeoAgent/<provider>_api_key``);
+3. a key saved in this plugin's settings, if the user ticked "remember".
+"""
+
+from __future__ import annotations
+
+import os
+
+PREFIX = "Savana/"
+
+PROVIDERS = {
+    # provider id: (label, environment variable, OpenGeoAgent settings key)
+    "anthropic": ("Anthropic (Claude)", "ANTHROPIC_API_KEY", "anthropic_api_key"),
+    "openai": ("OpenAI", "OPENAI_API_KEY", "openai_api_key"),
+    "gemini": ("Google Gemini", "GEMINI_API_KEY", "gemini_api_key"),
+}
+
+
+def _qs():
+    from qgis.PyQt.QtCore import QSettings
+
+    return QSettings()
+
+
+def get(key: str, default: str = "") -> str:
+    try:
+        v = _qs().value(PREFIX + key, default)
+        return "" if v is None else str(v)
+    except Exception:  # outside QGIS
+        return default
+
+
+def put(key: str, value) -> None:
+    _qs().setValue(PREFIX + key, value)
+
+
+def workdir() -> str:
+    return get("workdir", os.path.join(os.path.expanduser("~"), "savana_studies", "my_study"))
+
+
+def ee_project() -> str:
+    return get("ee_project", "")
+
+
+def api_key(provider: str) -> tuple[str, str]:
+    """Return ``(key, where it came from)`` for a provider, or ``("", "")``."""
+    label, env, ogakey = PROVIDERS.get(provider, ("", "", ""))
+    if env and os.environ.get(env):
+        return os.environ[env], "environment"
+    if provider == "gemini" and os.environ.get("GOOGLE_API_KEY"):
+        return os.environ["GOOGLE_API_KEY"], "environment"
+    try:
+        v = _qs().value(f"OpenGeoAgent/{ogakey}", "")
+        if v:
+            return str(v), "OpenGeoAgent settings"
+    except Exception:
+        pass
+    v = get(f"{provider}_api_key", "")
+    if v:
+        return v, "Savana settings"
+    return "", ""
+
+
+def worker_env(provider: str = "", key: str = "") -> dict:
+    """Environment for the worker process (adds the project and, if given, one API key)."""
+    env = dict(os.environ)
+    if ee_project():
+        env["EARTHENGINE_PROJECT"] = ee_project()
+    if provider and key:
+        env[PROVIDERS[provider][1]] = key
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env

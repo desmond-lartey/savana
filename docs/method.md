@@ -1,113 +1,75 @@
-# Method Overview
+# Methods guide: the steps of each theme
 
-## Land-system classification
+Every theme is an ordered list of numbered steps. In QGIS they are the
+buttons of the **Workflow** panel; in Python they are `savana.run_step(<id>, session)`;
+the AI assistant uses the same steps. The defaults of every step are the
+settings of the paper, so running the steps in order with the defaults
+reproduces the paper's workflow on a new study area.
 
-Every classification threshold is derived from **percentiles of that AOI's own
-spectral index distribution** at run time, nothing is hardcoded to one
-landscape's spectral range. Point `savana` at a different savanna system and
-it recalibrates automatically.
+Earth Engine steps start **export tasks** and save their results as assets in
+your asset folder (as the paper scripts did). Wait until a step's tasks have
+finished (Workflow → *Earth Engine tasks*) before running the next one.
 
-1. **Composites** (`savana.composites`), cloud-masked Sentinel-2
-   annual/seasonal/percentile composites + AlphaEarth annual embeddings (64-dim).
-2. **Indices** (`savana.indices`), NDVI/NDMI/NDBI/MNDWI across annual,
-   dry-season, wet-season, and percentile composites; a 14-band phenological
-   feature stack.
-3. **RUE** (`savana.rue`), Rain Use Efficiency: integrated NDVI normalised by
-   rainfall, with valid-month normalisation to remove Sentinel-2 tile-boundary
-   bias.
-4. **Thresholds** (`savana.thresholds`), fully adaptive, percentile-derived
-   cutoffs.
-5. **Masks** (`savana.masks`), six mutually exclusive land-system masks.
-6. **Sampling** (`savana.sampling`), unsupervised k-means stratified
-   candidate sampling → rule-based provisional labels → confidence-margin
-   filter → class balancing.
-7. **Classifiers** (`savana.classifiers`), four-model ablation:
+!!! note "Step 0 in every theme"
+    **Study area and output folders**: the study area (Earth Engine asset or
+    local GeoJSON/Shapefile/GeoPackage, optionally one feature by `NAME`), a short
+    study name, the asset folder (`projects/<project>/assets/<study>`) and the
+    Google Drive folder. Exports use the UTM zone of the study area.
 
-   | Model | Features | Role |
-   |---|---|---|
-   | A | KNN (k=3), AlphaEarth embeddings | Baseline |
-   | B | Random Forest, AlphaEarth embeddings | Embeddings-only |
-   | C | Random Forest, phenology indices | Diagnostic only, circular (labels derived from the same indices) |
-   | D | Random Forest, embeddings + phenology | **Primary**, used for all epoch mapping |
+## Theme 1 — Land systems (10 m) and their change (Paper 1)
 
-   Years without reliable seasonal Sentinel-2 coverage automatically fall back
-   to Model B (embeddings-only).
-8. **Change** (`savana.change`), conservative change detection
-   cross-validated against RUE inter-annual variability, separating genuine
-   structural change from rainfall-driven apparent change.
-9. **Accuracy / Exports** (`savana.accuracy`, `savana.exports`), confusion
-   matrices, accuracy summaries, and Drive/Asset/CSV export helpers.
+| Step | What it does | Method (defaults) |
+|---|---|---|
+| 1 Tree and woody cover | Share of each 10 m pixel with trees ≥ 5 m and woody plants ≥ 2 m | Meta/WRI 1 m canopy height, aggregated to 10 m; exported once |
+| 2 Automatic labels (preview) | Shows where the open datasets agree on a land system | Canopy cover + Dynamic World annual mean probabilities + MERIT Hydro riparian zone (HAND ≤ 3 m, ≤ 100 m from streams draining ≥ 1 km²); label kept only if equal to the 3×3 majority. Core Woodland tree cover ≥ 0.40, Open Woodland ≥ 0.20, Anthropogenic p ≥ 0.35 |
+| 3 Classify the epochs | One random forest maps every epoch | 64 AlphaEarth embedding bands + 14 Sentinel-2 phenology bands (Cloud Score+ ≥ 0.60); points per land system × 20 embedding clusters (10 each, ≤ 200 per class and year) from 2017 and 2024; 300 trees; 3×3 majority. Epochs 2017, 2019, 2021, 2024 |
+| 4 Areas, change, RUE | Class areas, conservative change, transitions; structural vs rainfall-driven change | Conservative change: first two epochs agree, last two agree, and they differ. Rainfall use efficiency = NDVI integral / CHIRPS rain; CV < 0.15 = structural |
+| 5 Accuracy sample | Independent stratified random sample | 50 per mapped class, 2017 and 2024, ≥ 100 m from training points; 15 interpreters, every 4th point twice. FULL (with map class, private) and BLIND copies |
+| 6 Blind labelling app | Earth Engine app for the interpreters | Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown |
+| 7 Accuracy and areas | Overall/user's/producer's accuracy, error-adjusted areas, 95% CI | Olofsson et al. (2014); agreement on double-labelled points is reported |
 
-See the [Classification API Reference](api_classification.md) for the full function/class listing.
+## Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)
 
----
+| Step | What it does | Method (defaults) |
+|---|---|---|
+| 1 Training points | Points where the 10 m maps are pure in a 30 m cell and unchanged | Label years 2019, 2021, 2024; 200 per class; random group value for a grouped 70/30 check |
+| 2 CCDC | Fits each pixel's history (every clear HLS image) as segments | HLS L30 + S30, Fmask; GREEN, RED, NIR, SWIR1, SWIR2, NDVI, NDMI, NBR; minObservations 8, chi² 0.99, minNumOfYearsScaler 1.33, lambda 20, tmask GREEN/SWIR2 |
+| 3 Segment features | 43 features of the segment active in each season at the points | Seasons April–March; training seasons 2019–2024; Landsat-only CCDC added for 2019–2021 |
+| 4 Annual maps | One map per season, 2013–2025 | Random forest 300 trees, 7 variables per split; held-out check on 30 % of point groups; 3×3 majority; pixels mapped in every season |
+| 5 Transition matrices | Area from each class to each other class | Time points 2013, 2017, 2021, 2025 |
+| 6 Intensity Analysis | Interval, category and transition levels | Aldwaik & Pontius (2012); minimum hypothetical errors (Aldwaik & Pontius, 2013); if the 16-day run exists, its verdicts are compared |
+| 7 Accuracy sample | Independent stratified random sample | 30 per class in 2017 and 2025 (360 points) |
+| 8 Blind labelling app | as in theme 1 | |
+| 9 Accuracy and areas | Olofsson et al. (2014) per year | |
+| 10 Hypothetical vs measured errors | Could map errors explain each category result? | Gains on the end-year map, losses on the start-year map; commission = 100 − UA, omission = 100 − PA |
+| 11 Independent evidence: sample | Points in four strata: stable; changed in both runs; every-image only; 16-day only | Needs steps 2–4 run with *Images used* = 0 and = 16. Dynamic World woody and anthropogenic probability, Sentinel-1 VH (dry season), Hansen loss; 1 500 points per stratum |
+| 12 Independent evidence: analysis | Share of mapped change supported by data the classifier never used | ≥ 2 of 4 indicators beyond the 5th/95th percentile of stable points (Hansen loss counts as one); single-run strata scaled between the stable and changed-in-both rates; 1 000 bootstrap draws. A separate woody-loss rule (≥ 2 of 3, 10th percentile) is reported too |
 
-## Precipitation product assessment
+**Robustness run.** Steps 2–5 take *Images used*: `0` = every clear image
+(main run), `16` = at most one clear image per 16 days. Outputs of the second
+run end in `_thin16`.
 
-Zone-stratified, dual-class validation of global precipitation products
-against real GPCC gauge observations, following a published West Africa
-study's methodology as the default configuration, every default
-(products, stations, zones, application weights) is data, not hardcoded
-logic, so a different region, gauge network, or set of products uses the
-exact same pipeline.
+## Theme 3 — Rainfall products
 
-1. **Config** (`savana.rainfall.config`), the default 6-product catalogue
-   (CHIRPS, ERA5-Land, GPM IMERG, MERRA-2, PERSIANN-CDR, TerraClimate) with
-   per-product unit-harmonisation rules, the default 16 GPCC gauge stations,
-   the default 5-zone West Africa ecological scheme, and the 7
-   application-weight profiles used for decision scoring, all overridable.
-2. **Stations** (`savana.rainfall.stations`), flexible station input
-   (DataFrame, `.geojson`/`.csv` file, coordinate list, single coordinate)
-   normalised through one entry point; GPCC observations loaded from the
-   public daily archive (any station, anywhere), a pre-extracted Earth Engine
-   table asset (fast, limited to that asset's stations), a CSV you already
-   have, or synthetic demo data for testing.
-3. **Zones** (`savana.rainfall.zones`), ecological/climatic zones built from
-   your own named base regions split by latitude bands (a generalised port of
-   the original GEE zone-delineation tool), loaded from your own zone file,
-   wrapped from a single custom AOI with no stratification, or a documented
-   latitude-band fallback when no zone geometry is available at all.
-4. **Ingestion** (`savana.rainfall.ingestion`), every product harmonised to
-   a common monthly mean mm/day grid via its own conversion rule (direct
-   scale, ERA5-Land's per-month day-count division, TerraClimate's monthly
-   accumulation division, or MERRA-2's hourly→daily pre-aggregation to stay
-   within Earth Engine's per-request compute limits).
-5. **Extraction** (`savana.rainfall.extraction`), point-sampling each
-   product's grid at every station, with optional per-product CSV caching so
-   a re-run reuses what's already been pulled instead of re-hitting Earth
-   Engine.
-6. **Validation** (`savana.rainfall.validation`), two metric classes,
-   computed at any aggregation level (per-station, per-zone, per-season, or
-   pooled) via one shared grouping function:
-   - *Continuous*: Bias, PBIAS, MAE, RMSE, r, r², NSE, KGE (the primary
-     ranking metric).
-   - *Categorical*: POD, FAR, CSI, ETS, frequency bias, from a 2×2 wet/dry
-     contingency table at the WMO standard 1.0 mm/day threshold by default.
-7. **Thresholds** (`savana.rainfall.thresholds`), categorical metric
-   sensitivity swept across multiple rain-detection thresholds, since
-   categorical detection is structurally unstable in near-zero-rainfall
-   dryland environments regardless of which product is used.
-8. **Spatial** (`savana.rainfall.spatial`), interactive `geemap`-based
-   preview maps: a product's climatology, inter-product bias (never a GPCC
-   comparison, GPCC has no gridded form in this package), real GPCC point
-   values overlaid on a product's raster on the same color scale, and
-   per-station bias against true GPCC ground truth.
-9. **Decision** (`savana.rainfall.decision`), application-weighted composite
-   scoring (default: fixed-bound normalisation, matching the published
-   results; a per-zone relative normalisation is available as an alternate),
-   and an interactive Excel workbook with dropdown-driven live lookups
-   (`SELECTOR`/`SCORECARD` sheets) alongside the flat result tables.
-10. **Insights** (`savana.rainfall.insights`), grounded facts, a
-    plain-English summary, and keyword-matched Q&A, following the exact
-    facts/summarize/answer pattern used by the classification module's
-    `savana.insights`.
-11. **Viz** (`savana.rainfall.viz`), static comparison figures: metric
-    heatmaps, zonal boxplots, a Taylor diagram, application-ranking bar
-    charts, and the app×zone recommendation heatmap.
-12. **Pipeline** (`savana.rainfall.pipeline`), the `RainfallAssessment`
-    chainable orchestrator tying every stage together, plus the one-call
-    `validate_against_gpcc()` convenience function for reproducing the whole
-    assessment from a handful of plain parameters.
+One step validates CHIRPS, ERA5-Land, GPM IMERG, MERRA-2, PERSIANN-CDR and
+TerraClimate against gauges per ecological zone (bias, correlation, RMSE, KGE,
+rain-day detection), scores them for applications and writes a decision workbook.
 
-See the [Precipitation Assessment API Reference](api_rainfall.md) for the
-full function/class listing.
+## What is checked automatically
+
+The test suite recomputes, from Paper 2's result tables, the published
+overall accuracies (87.3 ± 6.1 % in 2017 and 89.5 ± 5.1 % in 2025), the
+Intensity Analysis intervals (0.098, 0.734 and 1.625 %/yr against a uniform
+0.819 %/yr), the hypothetical errors of the 2021–2025 gains, the agreement of
+the 16-day run (3 of 3 interval and 32 of 36 category verdicts) and the
+corroborated change (4.72 km² in 2017–2021 and 14.50 km² in 2021–2025). The
+study data are not distributed with the package (see `tests/paper/`).
+
+## References
+
+- Aldwaik, S. Z. & Pontius, R. G. (2012). Intensity analysis to unify measurements of size and stationarity of land changes by interval, category, and transition. *Landscape and Urban Planning*, 106, 103–114.
+- Aldwaik, S. Z. & Pontius, R. G. (2013). Map errors that could account for deviations from a uniform intensity of land change. *IJGIS*, 27, 1717–1739.
+- Olofsson, P. et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment*, 148, 42–57.
+- Zhu, Z. & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment*, 144, 152–171.
+- Paper 1: Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
+- Paper 2: Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.

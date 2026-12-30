@@ -1,56 +1,65 @@
-"""Default configuration for savanna landscape classification.
+"""Shared defaults: the land-system scheme, palettes and data sources.
 
-Everything here is a *default*, every public function in the package
-accepts overrides, so a user classifying a different savanna system
-with a different class scheme is not locked into these values.
+Every public function in savana takes these as defaults only, so a study of
+another savanna can pass its own class scheme, years or datasets.
 """
 
 from __future__ import annotations
 
-# Property name used to store the class label on training features
-# and on the classified output band.
 CLASS_PROPERTY = "landSystem"
 
-# Default 6-class land system scheme (Lartey et al., West Africa PA study).
-# Keys are integer class codes 1..N; values give display name + hex color
-# (no '#' prefix, to match Earth Engine palette conventions).
+# Six-class land-system scheme used in Paper 1 and Paper 2 (Table 1 of Paper 1).
 DEFAULT_CLASS_INFO: dict[int, dict[str, str]] = {
-    1: {"name": "Core Woodland", "color": "1a6b1a"},
-    2: {"name": "Open Woodland / Tree Savanna", "color": "74c476"},
-    3: {"name": "Shrub-Transition Savanna", "color": "c7e9c0"},
-    4: {"name": "Grassland Systems", "color": "ffff99"},
-    5: {"name": "Riparian / Wetland Vegetation", "color": "4292c6"},
-    6: {"name": "Anthropogenic Disturbance", "color": "d73027"},
+    1: {"name": "Core Woodland", "short": "Core Woodland", "color": "1a6b1a"},
+    2: {"name": "Open Woodland / Tree Savanna", "short": "Open Woodland", "color": "74c476"},
+    3: {"name": "Shrub-Transition Savanna", "short": "Shrub-Transition", "color": "c7e9c0"},
+    4: {"name": "Grassland Systems", "short": "Grassland", "color": "ffff99"},
+    5: {"name": "Riparian / Wetland Vegetation", "short": "Riparian/Wetland", "color": "4292c6"},
+    6: {"name": "Anthropogenic Disturbance", "short": "Anthropogenic", "color": "d73027"},
 }
 
 DEFAULT_RANDOM_SEED = 42
-DEFAULT_EXPORT_SCALE = 10  # metres
-DEFAULT_CRS = "EPSG:32630"
-DEFAULT_CONFIDENCE_MARGIN = 0.03
-DEFAULT_POINTS_PER_CLASS = 30
-DEFAULT_CANDIDATES_PER_CLUSTER = 50
-DEFAULT_N_CLUSTERS = 6
 
-# Earth Engine collection IDs used throughout the pipeline.
-S2_COLLECTION = "COPERNICUS/S2_SR_HARMONIZED"
-CLOUD_SCORE_COLLECTION = "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED"
-EMBEDDING_COLLECTION = "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"
-CHIRPS_COLLECTION = "UCSB-CHG/CHIRPS/DAILY"
-
-# AlphaEarth embeddings are only reliably available and dense from this
-# year onward for most regions; years before this fall back to the
-# embeddings-only model (Model B) instead of embeddings+phenology (Model D).
-DEFAULT_PHENOLOGY_MIN_YEAR = 2018
+# Earth Engine datasets ---------------------------------------------------
+S2_TOA = "COPERNICUS/S2_HARMONIZED"
+CLOUD_SCORE_PLUS = "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED"
+EMBEDDINGS = "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"
+CHIRPS_DAILY = "UCSB-CHG/CHIRPS/DAILY"
+DYNAMIC_WORLD = "GOOGLE/DYNAMICWORLD/V1"
+META_CANOPY_HEIGHT = "projects/sat-io/open-datasets/facebook/meta-canopy-height"
+MERIT_HYDRO = "MERIT/Hydro/v1_0_1"
+HLS_L30 = "NASA/HLS/HLSL30/v002"
+HLS_S30 = "NASA/HLS/HLSS30/v002"
+SENTINEL1_GRD = "COPERNICUS/S1_GRD"
+HANSEN_GFC = "UMD/hansen/global_forest_change_2024_v1_12"
+MODIS_BURNED_AREA = "MODIS/061/MCD64A1"
 
 
-def class_palette(class_info: dict[int, dict[str, str]] | None = None) -> list[str]:
-    """Ordered hex palette (by ascending class code) for map visualisation."""
+def class_codes(class_info: dict | None = None) -> list[int]:
+    """Class codes in ascending order."""
+    return sorted(class_info or DEFAULT_CLASS_INFO)
+
+
+def class_names(class_info: dict | None = None, short: bool = False) -> list[str]:
+    """Class names ordered by code."""
+    info = class_info or DEFAULT_CLASS_INFO
+    key = "short" if short else "name"
+    return [info[k].get(key, info[k]["name"]) for k in sorted(info)]
+
+
+def class_palette(class_info: dict | None = None) -> list[str]:
+    """Hex palette (no '#') ordered by class code."""
     info = class_info or DEFAULT_CLASS_INFO
     return [info[k]["color"] for k in sorted(info)]
 
 
-def class_vis_params(class_info: dict[int, dict[str, str]] | None = None) -> dict:
-    """Earth Engine visualization params for a classified land-system image."""
+def class_vis_params(class_info: dict | None = None) -> dict:
+    """Earth Engine visualisation parameters for a land-system image."""
+    codes = class_codes(class_info)
+    return {"min": codes[0], "max": codes[-1], "palette": class_palette(class_info)}
+
+
+def legend(class_info: dict | None = None) -> list[dict]:
+    """Legend entries ``[{'value', 'label', 'color'}]`` for map hosts (QGIS, leafmap)."""
     info = class_info or DEFAULT_CLASS_INFO
-    keys = sorted(info)
-    return {"min": min(keys), "max": max(keys), "palette": class_palette(info)}
+    return [{"value": k, "label": info[k]["name"], "color": "#" + info[k]["color"]} for k in sorted(info)]

@@ -1,17 +1,19 @@
 [project]
 name = "savana"
-version = "0.1.16"
-description = "Adaptive classification of complex savanna landscapes into management-relevant land-system classes"
+version = "0.2.0"
+description = "Savanna land systems, their change and conservation planning: reproducible Earth Engine workflows with QGIS and AI-assistant interfaces"
 readme = "README.md"
 requires-python = ">=3.10"
-keywords = ["savanna", "remote-sensing", "earth-engine", "land-cover", "geospatial", "ecology", "classification"]
-license = {text = "MIT License"}
+keywords = ["savanna", "remote-sensing", "earth-engine", "land-systems", "land-change", "intensity-analysis", "CCDC", "HLS", "conservation", "QGIS", "GeoAgent"]
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-  {name = "Desmond Lartey"},
+  {name = "Desmond Lartey", email = "larteydesmond3@gmail.com"},
+  {name = "Paul Aplin"},
+  {name = "Esther Amoako"},
 ]
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -19,15 +21,17 @@ classifiers = [
     "Topic :: Scientific/Engineering :: GIS",
 ]
 dependencies = [
-    "earthengine-api>=0.1.400",
-    "geemap>=0.32",
+    "earthengine-api>=1.0",
     "pandas>=2.0",
+    "numpy>=1.24",
+    "openpyxl>=3.1",
+    "matplotlib>=3.7",
 ]
 
 [project.optional-dependencies]
 vector = ["geopandas>=0.14"]
-geolibre = ["geolibre>=1.0"]
-agents = ["geoai-py[agents]", "anthropic", "openai", "google-genai"]
+notebook = ["leafmap>=0.43", "geemap>=0.32"]
+agent = ["GeoAgent[openai,anthropic,gemini]>=1.9; python_version >= '3.11'"]
 rainfall = [
     "xarray>=2023.1",
     "netCDF4>=1.6",
@@ -37,16 +41,37 @@ rainfall = [
     "numpy>=1.24",
     "geopandas>=0.14",
     "shapely>=2.0",
+    "geemap>=0.32",
 ]
-dev = ["pytest>=7.0", "black", "flake8", "isort", "pre-commit", "bump-my-version"]
+all = ["savana[vector,notebook,agent,rainfall]"]
+dev = ["pytest>=7.0", "ruff", "pre-commit", "bump-my-version"]
 docs = ["mkdocs", "mkdocs-material", "mkdocstrings[python]", "mkdocs-include-markdown-plugin"]
+
+[project.urls]
+Homepage = "https://github.com/desmond-lartey/savana"
+Documentation = "https://desmond-lartey.github.io/savana"
+Issues = "https://github.com/desmond-lartey/savana/issues"
+
+[project.scripts]
+savana = "savana.cli:main"
+
+# Add-on packages register their themes here, e.g.
+# [project.entry-points."savana.themes"]
+# wildfire = "savana_wildfire:THEME"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"savana.resources.gee" = ["*.js"]
 
 [tool.setuptools.packages.find]
 include = ["savana*"]
 exclude = ["docs*", "tests*"]
 
 [tool.bumpversion]
-current_version = "0.1.16"
+current_version = "0.2.0"
 commit = true
 tag = true
 tag_name = "v{new_version}"
@@ -60,3 +85,15 @@ replace = 'version = "{new_version}"'
 filename = "savana/__init__.py"
 search = '__version__ = "{current_version}"'
 replace = '__version__ = "{new_version}"'
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

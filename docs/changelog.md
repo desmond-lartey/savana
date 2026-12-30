@@ -1,38 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-- New module: `savana.rainfall`, zone-stratified validation of global
-  precipitation products (CHIRPS, ERA5-Land, GPM IMERG, MERRA-2,
-  PERSIANN-CDR, TerraClimate by default) against GPCC gauge observations,
-  reproducing a published West Africa study's methodology as the default
-  configuration while accepting your own stations, products, zones, and
-  application weights at every stage
-- `RainfallAssessment` chainable orchestrator and one-call
-  `validate_against_gpcc()` convenience function
-- Continuous (Bias, PBIAS, MAE, RMSE, r, r², NSE, KGE) and categorical (POD,
-  FAR, CSI, ETS, frequency bias) validation metrics at any aggregation level,
-  plus rain-detection threshold-sensitivity analysis
-- Application-weighted composite scoring and an interactive Excel
-  decision-support workbook (dropdown-driven `SELECTOR`/`SCORECARD` sheets)
-- Interactive preview maps before running a full assessment: station
-  locations, product climatology, inter-product bias, real GPCC point
-  observations overlaid on a product's raster, and per-station bias against
-  GPCC ground truth
-- Grounded facts/summary/Q&A (`savana.rainfall.insights`), following the same
-  pattern as the classification module's `savana.insights`
-- `SavanaGeoAgent` now accepts a `RainfallAssessment` (`rainfall=`) in
-  addition to, or instead of, a `SavanaClassifier` (`clf=`), one agent, one
-  conversation, either or both result sets
-- New optional dependency group: `savana[rainfall]`
+A rebuild around the methods of the two papers.
 
-## 0.1.0
+- **Themes and numbered steps** (`savana.themes`): land systems at 10 m (Paper 1),
+  annual HLS-CCDC change with Intensity Analysis, accuracy, hypothetical errors,
+  16-day robustness and independent corroboration (Paper 2), rainfall products.
+- **Session** (`savana.session`): one study folder holds the settings and what
+  each step produced, shared by notebooks, the command line, QGIS and the assistant.
+- **AI assistant** built on GeoAgent (`savana.agent`): `for_savana(map)`,
+  `for_savana_qgis(iface)`, and per-turn use from the QGIS plugin.
+- **QGIS plugin 0.2.0**: Setup, Workflow (generated from the registry) and AI assistant panels.
+- **Add-ons** register themes through the `savana.themes` entry point.
+- Command line `savana` (`python -m savana`).
+- Tests reproduce Paper 2's published accuracy, Intensity Analysis and
+  corroboration numbers from its result tables.
+- Removed: the 0.1 circular threshold/4-model classification pipeline
+  (`classify_landscape`, `SavanaClassifier`, `thresholds`, `masks`, `classifiers`,
+  `pipeline`, …), `SavanaGeoAgent` (replaced by GeoAgent tools) and the geolibre viewer.
 
-- Initial release
-- Ported the full land-system classification pipeline: composites, indices,
-  RUE, adaptive thresholds, masks, GCP sampling, 4-model ablation training,
-  multi-epoch classification, RUE-validated change detection, accuracy
-  reporting, and Drive/Asset export
-- Generalised AOI input to accept EE assets, local vector files, `ee.Geometry`,
-  and `geopandas.GeoDataFrame` (not just one hardcoded parks database)
-- `SavanaClassifier` / `classify_landscape()` high-level API
+## 0.1.x
+
+- Land-system classification pipeline (v2) and `savana.rainfall`.

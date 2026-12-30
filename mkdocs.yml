@@ -1,9 +1,9 @@
 site_name: savana
-site_description: A geospatial intelligence ecosystem -- adaptive land-system classification and precipitation product assessment for savanna landscapes
-site_author: Desmond Lartey
+site_description: Savanna land systems, their change and conservation planning, step by step as in the published methods
+site_author: Desmond Lartey, Paul Aplin, Esther Amoako
 repo_url: https://github.com/desmond-lartey/savana
 
-copyright: "Copyright &copy; 2026 Desmond Lartey"
+copyright: "Copyright &copy; 2026 Desmond Lartey, Paul Aplin, Esther Amoako"
 
 theme:
     name: material
@@ -37,10 +37,12 @@ plugins:
 nav:
     - Home: index.md
     - Installation: installation.md
-    - Quick Start: quickstart.md
-    - Method Overview: method.md
-    - Classification API Reference: api_classification.md
-    - Rainfall API Reference: api_rainfall.md
+    - Quick start: quickstart.md
+    - QGIS plugin: qgis.md
+    - Methods guide: method.md
+    - Add-ons: addons.md
+    - API reference: api.md
+    - Rainfall API: api_rainfall.md
     - Contributing: contributing.md
     - Changelog: changelog.md
 

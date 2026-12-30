@@ -7,3 +7,4 @@ build/
 .ipynb_checkpoints/
 .pytest_cache/
 *.ee-credentials
+savana_session.json

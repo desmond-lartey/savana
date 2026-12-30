@@ -1,6 +1,6 @@
 # Precipitation Assessment API Reference
 
-For land-system classification, see the [Classification API Reference](api_classification.md).
+See also the [API reference](api.md).
 
 ::: savana.rainfall.pipeline
     options:

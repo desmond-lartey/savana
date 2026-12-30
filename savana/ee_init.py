@@ -1,11 +1,8 @@
-"""Earth Engine session setup and flexible AOI (area-of-interest) loading.
+"""Earth Engine start-up and study-area (AOI) loading.
 
-The original GEE script hardcoded a single park asset
-(``projects/ee-desmond/assets/NewParkMerged``) and filtered it by name.
-This module generalises that so any user can classify *their* study
-area, supplied as an Earth Engine asset ID, a GeoJSON/Shapefile path,
-a ``geopandas.GeoDataFrame``, or an ``ee.Geometry``/``ee.FeatureCollection``
-directly.
+The papers used one park from a parks asset filtered by ``NAME``. Any other
+study area can be given as an Earth Engine asset ID, a local GeoJSON /
+Shapefile / GeoPackage, a ``geopandas.GeoDataFrame`` or an ``ee.Geometry``.
 """
 
 from __future__ import annotations
@@ -22,35 +19,60 @@ if (
 _EE_INITIALIZED = False
 
 
-def initialize(project: str | None = None, force: bool = False) -> None:
-    """Initialize the Earth Engine Python API (auth if needed).
+def initialize(project: str | None = None, force: bool = False, authenticate: bool = False) -> None:
+    """Initialise the Earth Engine Python API.
 
     Args:
-        project: Google Cloud project registered for Earth Engine use.
-            If omitted, uses whatever is already configured for the
-            environment (``EARTHENGINE_PROJECT`` env var or prior
-            ``ee.Authenticate()`` state).
-        force: Re-initialize even if already initialized this session.
+        project: Google Cloud project registered for Earth Engine. Falls back to
+            the ``EARTHENGINE_PROJECT`` environment variable.
+        force: Re-initialise even if already initialised in this process.
+        authenticate: Run the browser sign-in first if initialisation fails.
+            Left off by default so scripts and the QGIS plugin never block on a
+            hidden browser prompt; use :func:`authenticate` once per machine.
     """
     global _EE_INITIALIZED
     import ee
 
     if _EE_INITIALIZED and not force:
         return
-
-    project = project or os.environ.get("EARTHENGINE_PROJECT")
+    project = project or os.environ.get("EARTHENGINE_PROJECT") or None
     try:
-        if project:
-            ee.Initialize(project=project)
-        else:
-            ee.Initialize()
+        ee.Initialize(project=project)
     except Exception:
+        if not authenticate:
+            raise
         ee.Authenticate()
-        if project:
-            ee.Initialize(project=project)
-        else:
-            ee.Initialize()
+        ee.Initialize(project=project)
     _EE_INITIALIZED = True
+
+
+def authenticate() -> None:
+    """Run the one-time Earth Engine browser sign-in for this machine."""
+    import ee
+
+    ee.Authenticate()
+
+
+def utm_epsg(geometry: "ee.Geometry") -> str:
+    """Return the WGS 84 / UTM EPSG code of the zone containing ``geometry``'s centroid.
+
+    Paper 1 and Paper 2 work in EPSG:32630 (Kogyae, UTM 30N); this keeps any
+    other study area in its own metric UTM zone.
+    """
+    lon, lat = geometry.centroid(maxError=100).coordinates().getInfo()
+    zone = int((lon + 180) // 6) + 1
+    return f"EPSG:{(32600 if lat >= 0 else 32700) + zone}"
+
+
+def ensure_asset_folder(asset_root: str) -> None:
+    """Create an Earth Engine asset folder if it does not exist yet."""
+    import ee
+
+    root = asset_root.rstrip("/")
+    try:
+        ee.data.getAsset(root)
+    except Exception:
+        ee.data.createFolder(root)
 
 
 def load_aoi(source: Any, name_filter: str | None = None) -> ee.Geometry:
@@ -74,8 +96,6 @@ def load_aoi(source: Any, name_filter: str | None = None) -> ee.Geometry:
         ee.Geometry: a single (possibly multi-part) dissolved geometry.
     """
     import ee
-
-    initialize()
 
     if isinstance(source, ee.Geometry):
         return source

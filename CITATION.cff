@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use savana, please cite the software and the papers below."
+title: "savana: savanna land systems, their change and conservation planning"
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/desmond-lartey/savana"
+authors:
+  - family-names: Lartey
+    given-names: Desmond
+    email: larteydesmond3@gmail.com
+  - family-names: Aplin
+    given-names: Paul
+  - family-names: Amoako
+    given-names: Esther
+references:
+  - type: article
+    title: "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas"
+    authors:
+      - {family-names: Lartey, given-names: Desmond}
+      - {family-names: Aplin, given-names: Paul}
+      - {family-names: Amoako, given-names: Esther}
+    status: submitted
+    notes: "In revision"
+  - type: article
+    title: "Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title)"
+    authors:
+      - {family-names: Lartey, given-names: Desmond}
+      - {family-names: Aplin, given-names: Paul}
+      - {family-names: Amoako, given-names: Esther}
+    status: submitted
+    notes: "In revision"

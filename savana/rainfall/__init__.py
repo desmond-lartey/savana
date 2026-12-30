@@ -59,6 +59,7 @@ _LAZY_SUBMODULES = {
     "insights",
     "viz",
     "pipeline",
+    "steps",
 }
 
 

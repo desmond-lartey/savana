@@ -1,49 +1,37 @@
 # Contributing
 
-Contributions are welcome! `savana` is designed as an umbrella for
-independently-usable geospatial modules, new sensors, feature stacks,
-classification schemes, validation workflows, and utilities should be
-addable as their own module without breaking any existing module's API.
-`savana.rainfall` (precipitation product assessment) is the second such
-module, added alongside the original land-system classification pipeline
-following exactly this pattern, a useful reference if you're adding a
-third.
+Issues and pull requests are welcome at
+[github.com/desmond-lartey/savana](https://github.com/desmond-lartey/savana).
 
 ## Reporting bugs
 
-Please open an issue at
-[github.com/desmond-lartey/savana/issues](https://github.com/desmond-lartey/savana/issues)
-with:
+Please give your OS, Python and savana version (`savana version`), the step ID
+(e.g. `landchange.ccdc`), the parameters, and the full error (QGIS: Workflow →
+Log tab). Do not attach private study data or keys.
 
-- Your OS and Python version
-- The `savana` version (`savana.__version__`)
-- Which module (classification or rainfall)
-- Steps to reproduce, for classification, the AOI type you used; for
-  rainfall, the station input and product(s) involved
-
-## Development setup
+## Development
 
 ```bash
 git clone https://github.com/desmond-lartey/savana.git
 cd savana
-pip install -e ".[dev,docs,vector,rainfall]"
-pytest tests/
+pip install -e ".[dev,agent,rainfall]"
+pytest                         # core tests, no Earth Engine needed
+SAVANA_PAPER_DATA=/path/to/paper/tables pytest tests/paper   # reproduce Paper 2 numbers
+ruff check savana qgis_plugin
 ```
 
-## Pull requests
+QGIS plugin: link or copy `qgis_plugin/savana_qgis` into your QGIS plugins folder;
+the Setup panel detects the repository and installs it in editable mode.
+`python scripts/package_plugin.py` builds the zip for plugins.qgis.org.
 
-- Keep new functionality in its own module where possible, mirroring the
-  existing `composites` / `indices` / `masks` / `classifiers` split for
-  classification-side work, or the `stations` / `zones` / `ingestion` /
-  `extraction` / `validation` split for rainfall-side work
-- If you're adding an entirely new module (not extending classification or
-  rainfall), give it its own subpackage under `savana/` (see
-  `savana/rainfall/` for the shape: its own `__init__.py` with the same
-  PEP 562 lazy-loading pattern, its own `config.py` of overridable defaults,
-  its own optional-dependency extra in `pyproject.toml`)
-- Add or update tests in `tests/`
-- Update the docs (`docs/`) if you add public API surface, everything in
-  `savana.__init__._LAZY_SYMBOL_MAP` (classification) or
-  `savana.rainfall.__init__._LAZY_SYMBOL_MAP` (rainfall) should have a
-  corresponding docstring picked up in the relevant
-  [Classification API Reference](api_classification.md) / [Rainfall API Reference](api_rainfall.md) page
+## Where things go
+
+- A new **step** of an existing method: a function in that theme's `steps.py`
+  and a `Step` in `savana/themes/<theme>.py` (number, plain summary, method,
+  paper defaults).
+- A new **line of work** (wildfire, climate, management planning): an add-on
+  package with its own theme (see [Add-ons](addons.md)), or a new built-in theme
+  once its paper is published.
+- Earth Engine code lives in plain functions that return `ee` objects; steps
+  only orchestrate exports and results, so the same code serves notebooks,
+  QGIS and the assistant.

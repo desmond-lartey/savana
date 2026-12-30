@@ -1,86 +1,38 @@
 # Installation
 
-## Using pip
+## QGIS plugin
+
+1. QGIS → *Plugins → Manage and Install Plugins* → search **Savana** → Install
+   (while the plugin is experimental, tick *Show also experimental plugins* in Settings).
+2. Open *Savana → Setup* and click **Install / Repair environment**. savana and
+   its dependencies are installed into a separate Python environment in
+   `~/.qgis_savana` (QGIS's own Python is not changed). This takes a few minutes once.
+3. Enter your **Earth Engine project**, click *Save*, then *Sign in (browser)*
+   once, then *Test connection*.
+4. Choose a **study folder**.
+
+You need a Google Earth Engine account with a registered Cloud project
+(<https://code.earthengine.google.com/register>).
+
+## Python
 
 ```bash
-pip install savana
+pip install savana                 # core (Earth Engine workflows)
+pip install "savana[agent]"        # + AI assistant (GeoAgent; Python ≥ 3.11)
+pip install "savana[notebook]"     # + leafmap/geemap for maps in Jupyter
+pip install "savana[rainfall]"     # + rainfall product assessment
+pip install "savana[all]"
 ```
 
-Extras, installable individually or combined:
+Sign in to Earth Engine once per computer:
 
 ```bash
-# land-system classification with local vector file (shapefile/GeoPackage) AOI support:
-pip install "savana[vector]"
-
-# precipitation product assessment (xarray, netCDF4, requests, openpyxl,
-# matplotlib, geopandas, shapely):
-pip install "savana[rainfall]"
-
-# the AI agent -- works with either module:
-pip install "savana[agents]"
-
-# everything:
-pip install "savana[vector,rainfall,agents]"
+savana auth --authenticate --project my-ee-project
 ```
 
-## Requirements
+## API keys for the assistant
 
-- Python >= 3.10
-- A Google Earth Engine account with a registered Cloud project
-  ([register here](https://code.earthengine.google.com/register)),
-  required by both the classification and precipitation-assessment modules
-
-## Verifying the install
-
-```python
-import savana
-print(savana.__version__)
-
-import savana.rainfall as rf   # only if you installed the [rainfall] extra
-print(rf)
-```
-
-## Earth Engine authentication
-
-The first time you run anything that touches Earth Engine, you'll be prompted
-to authenticate:
-
-```python
-import savana
-savana.initialize(project="your-gcp-project-id")
-```
-
-If you've already run `earthengine authenticate` from the command line, or
-have a valid Earth Engine session in your environment, `savana.initialize()`
-(or simply calling `savana.classify_landscape(...)` directly) will pick that
-up automatically.
-
-For `savana.rainfall`, Earth Engine initialization is handled the same way
-but lazily, it only fires right before a call that actually needs it
-(`.ingest()`, `.extract()`, `.preview_stations()`, `.preview_map()`, or
-`get_observations(source="ee_asset")`), so a purely offline run (e.g.
-`obs_source="csv"` or `"demo"`) never prompts for Earth Engine auth at all.
-Pass your project explicitly wherever you construct a `RainfallAssessment`
-or call `validate_against_gpcc()`:
-
-```python
-from savana.rainfall import RainfallAssessment
-
-ra = RainfallAssessment(ee_project="your-gcp-project-id")
-```
-
-## Precipitation data sources
-
-`savana.rainfall` needs two kinds of data, both handled for you, neither
-requiring you to manage local raster files:
-
-- **Gridded precipitation products** (CHIRPS, ERA5-Land, GPM IMERG, MERRA-2,
-  PERSIANN-CDR, TerraClimate by default): pulled directly from their public
-  Earth Engine collections, nothing to download.
-- **GPCC gauge observations** (the validation reference): either the public
-  GPCC Full Data Daily archive, downloaded and point-extracted automatically
-  (`obs_source="download"`, works for any station location), or a
-  pre-extracted Earth Engine table asset if you have one
-  (`obs_source="ee_asset"`, faster but limited to whichever stations are in
-  that asset). Both stay point data, nothing here is rasterized or
-  interpolated into a gridded GPCC surface.
+The assistant reads keys from the environment, as GeoAgent does:
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY`. In QGIS it also
+finds keys saved by the OpenGeoAgent plugin. Never put keys in notebooks or
+in the study folder.
