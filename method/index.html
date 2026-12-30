@@ -436,7 +436,7 @@
   <a href="#theme-1-land-systems-10-m-and-their-change-paper-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 1- Land systems (10 m) and their change (Paper 1)
+        Theme 1 — Land systems (10 m) and their change (Paper 1)
       
     </span>
   </a>
@@ -447,7 +447,7 @@
   <a href="#theme-2-annual-change-30-m-and-intensity-analysis-paper-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 2- Annual change (30 m) and Intensity Analysis (Paper 2)
+        Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)
       
     </span>
   </a>
@@ -458,7 +458,7 @@
   <a href="#theme-3-rainfall-products" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 3- Rainfall products
+        Theme 3 — Rainfall products
       
     </span>
   </a>
@@ -660,7 +660,7 @@
   <a href="#theme-1-land-systems-10-m-and-their-change-paper-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 1- Land systems (10 m) and their change (Paper 1)
+        Theme 1 — Land systems (10 m) and their change (Paper 1)
       
     </span>
   </a>
@@ -671,7 +671,7 @@
   <a href="#theme-2-annual-change-30-m-and-intensity-analysis-paper-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 2- Annual change (30 m) and Intensity Analysis (Paper 2)
+        Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)
       
     </span>
   </a>
@@ -682,7 +682,7 @@
   <a href="#theme-3-rainfall-products" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Theme 3- Rainfall products
+        Theme 3 — Rainfall products
       
     </span>
   </a>
@@ -747,7 +747,7 @@ local GeoJSON/Shapefile/GeoPackage, optionally one feature by <code>NAME</code>)
 study name, the asset folder (<code>projects/&lt;project&gt;/assets/&lt;study&gt;</code>) and the
 Google Drive folder. Exports use the UTM zone of the study area.</p>
 </div>
-<h2 id="theme-1-land-systems-10-m-and-their-change-paper-1">Theme 1- Land systems (10 m) and their change (Paper 1)<a class="headerlink" href="#theme-1-land-systems-10-m-and-their-change-paper-1" title="Permanent link">&para;</a></h2>
+<h2 id="theme-1-land-systems-10-m-and-their-change-paper-1">Theme 1 — Land systems (10 m) and their change (Paper 1)<a class="headerlink" href="#theme-1-land-systems-10-m-and-their-change-paper-1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -779,22 +779,27 @@ Google Drive folder. Exports use the UTM zone of the study area.</p>
 </tr>
 <tr>
 <td>5 Accuracy sample</td>
-<td>Independent stratified random sample</td>
-<td>50 per mapped class, 2017 and 2024, ≥ 100 m from training points; 15 interpreters, every 4th point twice. FULL (with map class, private) and BLIND copies</td>
+<td>Independent stratified random sample, shown on the map (without the map class)</td>
+<td>50 per mapped class, 2017 and 2024, ≥ 100 m from training points; 15 interpreters, every 4th point twice. FULL (with map class, private) and BLIND assets</td>
 </tr>
 <tr>
 <td>6 Blind labelling app</td>
 <td>Earth Engine app for the interpreters</td>
-<td>Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown</td>
+<td>Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown. Labels are saved to the study's asset folder or exported to Drive</td>
+</tr>
+<tr>
+<td>6b Or: your own reference points</td>
+<td>Reads the map class at points you already have</td>
+<td>Asset, CSV with lon/lat or vector file, with a class field (code or name) and the year</td>
 </tr>
 <tr>
 <td>7 Accuracy and areas</td>
 <td>Overall/user's/producer's accuracy, error-adjusted areas, 95% CI</td>
-<td>Olofsson et al. (2014); agreement on double-labelled points is reported</td>
+<td>Stratified sample: Olofsson et al. (2014); the FULL sample and mapped pixels come from step 5. Own points: sample-count accuracy, no areas. Agreement on double-labelled points is reported</td>
 </tr>
 </tbody>
 </table>
-<h2 id="theme-2-annual-change-30-m-and-intensity-analysis-paper-2">Theme 2- Annual change (30 m) and Intensity Analysis (Paper 2)<a class="headerlink" href="#theme-2-annual-change-30-m-and-intensity-analysis-paper-2" title="Permanent link">&para;</a></h2>
+<h2 id="theme-2-annual-change-30-m-and-intensity-analysis-paper-2">Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)<a class="headerlink" href="#theme-2-annual-change-30-m-and-intensity-analysis-paper-2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -836,7 +841,7 @@ Google Drive folder. Exports use the UTM zone of the study area.</p>
 </tr>
 <tr>
 <td>7 Accuracy sample</td>
-<td>Independent stratified random sample</td>
+<td>Independent stratified random sample, shown on the map</td>
 <td>30 per class in 2017 and 2025 (360 points)</td>
 </tr>
 <tr>
@@ -845,8 +850,13 @@ Google Drive folder. Exports use the UTM zone of the study area.</p>
 <td></td>
 </tr>
 <tr>
+<td>8b Or: your own reference points</td>
+<td>as in theme 1, on the 30 m annual maps</td>
+<td></td>
+</tr>
+<tr>
 <td>9 Accuracy and areas</td>
-<td>Olofsson et al. (2014) per year</td>
+<td>as in theme 1</td>
 <td></td>
 </tr>
 <tr>
@@ -866,10 +876,13 @@ Google Drive folder. Exports use the UTM zone of the study area.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Training labels for Kogyae.</strong> Paper 2 took its training labels from the
+earlier 10 m maps (Model D, <code>projects/ee-desmond/assets/Kogyae/land_system_{year}</code>),
+not from the Paper 1 v5 maps. To reproduce Paper 2, give that pattern in step 1.</p>
 <p><strong>Robustness run.</strong> Steps 2–5 take <em>Images used</em>: <code>0</code> = every clear image
 (main run), <code>16</code> = at most one clear image per 16 days. Outputs of the second
 run end in <code>_thin16</code>.</p>
-<h2 id="theme-3-rainfall-products">Theme 3- Rainfall products<a class="headerlink" href="#theme-3-rainfall-products" title="Permanent link">&para;</a></h2>
+<h2 id="theme-3-rainfall-products">Theme 3 — Rainfall products<a class="headerlink" href="#theme-3-rainfall-products" title="Permanent link">&para;</a></h2>
 <p>One step validates CHIRPS, ERA5-Land, GPM IMERG, MERRA-2, PERSIANN-CDR and
 TerraClimate against gauges per ecological zone (bias, correlation, RMSE, KGE,
 rain-day detection), scores them for applications and writes a decision workbook.</p>

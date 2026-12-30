@@ -840,6 +840,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#savana.accuracy.estimators.sample_counts_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sample_counts_accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#savana.accuracy.estimators.stehman" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1115,6 +1126,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#savana.landsystems.steps.step_own_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_own_points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#savana.landsystems.steps.step_weak_labels" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1229,6 +1251,17 @@
     <span class="md-ellipsis">
       
         step_labelling_app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#savana.landchange.steps.step_own_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_own_points
       
     </span>
   </a>
@@ -1853,6 +1886,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#savana.accuracy.estimators.sample_counts_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sample_counts_accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#savana.accuracy.estimators.stehman" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2128,6 +2172,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#savana.landsystems.steps.step_own_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_own_points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#savana.landsystems.steps.step_weak_labels" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2242,6 +2297,17 @@
     <span class="md-ellipsis">
       
         step_labelling_app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#savana.landchange.steps.step_own_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_own_points
       
     </span>
   </a>
@@ -2584,9 +2650,7 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>savana/session.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 43</span>
-<span class="normal"> 44</span>
-<span class="normal"> 45</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 45</span>
 <span class="normal"> 46</span>
 <span class="normal"> 47</span>
 <span class="normal"> 48</span>
@@ -2687,7 +2751,9 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 <span class="normal">143</span>
 <span class="normal">144</span>
 <span class="normal">145</span>
-<span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Session</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Shared settings and results of one study.</span>
 
@@ -2823,11 +2889,11 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">121</span>
-<span class="normal">122</span>
-<span class="normal">123</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">123</span>
 <span class="normal">124</span>
-<span class="normal">125</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Full Earth Engine asset ID of ``name`` inside ``asset_root``."""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">asset_root</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No asset folder set ('asset_root', e.g. projects/&lt;project&gt;/assets/&lt;study&gt;)."</span><span class="p">)</span>
@@ -2854,11 +2920,11 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">100</span>
 <span class="normal">101</span>
-<span class="normal">102</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ee</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ee</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Initialise Earth Engine with the session's project."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">ee_init</span>
 
@@ -2885,11 +2951,11 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">127</span>
-<span class="normal">128</span>
-<span class="normal">129</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">129</span>
 <span class="normal">130</span>
-<span class="normal">131</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Path of a local output file inside the working folder."""</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"outputs"</span>
     <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2920,16 +2986,16 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">80</span>
-<span class="normal">81</span>
-<span class="normal">82</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">82</span>
 <span class="normal">83</span>
 <span class="normal">84</span>
 <span class="normal">85</span>
 <span class="normal">86</span>
 <span class="normal">87</span>
 <span class="normal">88</span>
-<span class="normal">89</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">workdir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Session"</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Load the session of a working folder (a new one if none exists)."""</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">workdir</span><span class="p">)</span> <span class="o">/</span> <span class="n">SESSION_FILE</span>
@@ -2961,14 +3027,14 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">139</span>
-<span class="normal">140</span>
-<span class="normal">141</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">141</span>
 <span class="normal">142</span>
 <span class="normal">143</span>
 <span class="normal">144</span>
 <span class="normal">145</span>
-<span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Latest value of ``key`` produced by any step (of ``theme`` only, if given)."""</span>
     <span class="k">for</span> <span class="n">sid</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">())):</span>
         <span class="k">if</span> <span class="n">theme</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">sid</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">theme</span> <span class="o">+</span> <span class="s2">"."</span><span class="p">):</span>
@@ -2998,13 +3064,13 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">113</span>
-<span class="normal">114</span>
-<span class="normal">115</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">115</span>
 <span class="normal">116</span>
 <span class="normal">117</span>
 <span class="normal">118</span>
-<span class="normal">119</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">projection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">projection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Export CRS: the one set, or the UTM zone of the study area."""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">crs</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">ee_init</span>
@@ -3033,14 +3099,14 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">104</span>
-<span class="normal">105</span>
-<span class="normal">106</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">106</span>
 <span class="normal">107</span>
 <span class="normal">108</span>
 <span class="normal">109</span>
 <span class="normal">110</span>
-<span class="normal">111</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">region</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">region</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The study area as an ``ee.Geometry``."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">ee_init</span>
 
@@ -3150,6 +3216,17 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
+            <td><code><span title="savana.session.StepResult.vectors">vectors</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name → local GeoJSON of points or polygons to add as vector layers.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code><span title="savana.session.StepResult.outputs">outputs</span></code></td>
             <td>
                   <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
@@ -3193,7 +3270,9 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 <span class="normal">37</span>
 <span class="normal">38</span>
 <span class="normal">39</span>
-<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""What a step returns.</span>
 
@@ -3203,6 +3282,7 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 <span class="sd">        layers: Map layers ``{"name", "url", "legend"|"vis", "kind"}`` (XYZ tiles).</span>
 <span class="sd">        tasks: Earth Engine export tasks started ``{"id", "description", "target"}``.</span>
 <span class="sd">        files: Name → path of other files (figures, scripts, workbooks).</span>
+<span class="sd">        vectors: Name → local GeoJSON of points or polygons to add as vector layers.</span>
 <span class="sd">        outputs: Values later steps need (asset IDs, years …), stored in the session.</span>
 <span class="sd">    """</span>
 
@@ -3211,6 +3291,7 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
     <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">tasks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">vectors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
     <span class="n">outputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -3256,9 +3337,7 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/session.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">151</span>
 <span class="normal">152</span>
 <span class="normal">153</span>
 <span class="normal">154</span>
@@ -3267,7 +3346,9 @@ JSON file in the working folder, so step 3 knows the assets made by step 2.</p>
 <span class="normal">157</span>
 <span class="normal">158</span>
 <span class="normal">159</span>
-<span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_step</span><span class="p">(</span><span class="n">step_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_step</span><span class="p">(</span><span class="n">step_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Run one step with its defaults overridden by ``params`` and record the result."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.themes</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_step</span>
 
@@ -4927,6 +5008,83 @@ Points with a reference class outside <code>codes</code> (e.g. 0 = cannot decide
 <div class="doc doc-object doc-function">
 
 
+<h2 id="savana.accuracy.estimators.sample_counts_accuracy" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">sample_counts_accuracy</span><span class="p">(</span><span class="n">map_class</span><span class="p">,</span> <span class="n">ref_class</span><span class="p">,</span> <span class="n">codes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#savana.accuracy.estimators.sample_counts_accuracy" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Accuracy from the sample counts only, for reference points that are not a stratified random sample.</p>
+<p>Overall, user's and producer's accuracy are computed from the error matrix
+of the points as they are (each point counts once). The confidence interval
+of the overall accuracy assumes simple random sampling. No area estimates:
+without a known sampling design they would be biased.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>savana/accuracy/estimators.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sample_counts_accuracy</span><span class="p">(</span><span class="n">map_class</span><span class="p">,</span> <span class="n">ref_class</span><span class="p">,</span> <span class="n">codes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AccuracyResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accuracy from the sample counts only, for reference points that are not a stratified random sample.</span>
+
+<span class="sd">    Overall, user's and producer's accuracy are computed from the error matrix</span>
+<span class="sd">    of the points as they are (each point counts once). The confidence interval</span>
+<span class="sd">    of the overall accuracy assumes simple random sampling. No area estimates:</span>
+<span class="sd">    without a known sampling design they would be biased.</span>
+<span class="sd">    """</span>
+    <span class="n">codes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">codes</span> <span class="ow">or</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">map_class</span><span class="p">))</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">ref_class</span><span class="p">))))</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span> <span class="ow">or</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">codes</span><span class="p">])</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">codes</span><span class="p">)}</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">mc</span><span class="p">,</span> <span class="n">rc</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">map_class</span><span class="p">,</span> <span class="n">ref_class</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">mc</span><span class="p">)</span> <span class="ow">in</span> <span class="n">idx</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">:</span>
+            <span class="n">n</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">mc</span><span class="p">)],</span> <span class="n">idx</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rc</span><span class="p">)]]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">tot</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">ni</span><span class="p">,</span> <span class="n">nj</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">oa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">tot</span> <span class="k">if</span> <span class="n">tot</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">ua</span><span class="p">,</span> <span class="n">pa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">ni</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">nj</span>
+        <span class="n">v_oa</span> <span class="o">=</span> <span class="n">oa</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">oa</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">tot</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">v_ua</span><span class="p">,</span> <span class="n">v_pa</span> <span class="o">=</span> <span class="n">ua</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ua</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">ni</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">pa</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">pa</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">nj</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">nan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">_class_table</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">ni</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">ua</span><span class="p">,</span> <span class="n">v_ua</span><span class="p">,</span> <span class="n">pa</span><span class="p">,</span> <span class="n">v_pa</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">AccuracyResult</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">oa</span><span class="p">,</span> <span class="mi">196</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">v_oa</span><span class="p">),</span> <span class="n">n</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">n</span> <span class="o">/</span> <span class="n">tot</span> <span class="k">if</span> <span class="n">tot</span> <span class="k">else</span> <span class="n">n</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="savana.accuracy.estimators.stehman" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">stehman</span><span class="p">(</span><span class="n">stratum</span><span class="p">,</span> <span class="n">map_class</span><span class="p">,</span> <span class="n">ref_class</span><span class="p">,</span> <span class="n">stratum_pixels</span><span class="p">,</span> <span class="n">map_pixels</span><span class="p">,</span> <span class="n">codes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pixel_km2</span><span class="o">=</span><span class="mf">0.0009</span><span class="p">)</span></code>
 
@@ -6409,27 +6567,29 @@ Earth Engine assets (as in the paper's scripts); later steps read them.</p>
 
 
 <h2 id="savana.landsystems.steps.step_accuracy" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">full_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">strata_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="s1">'stratified'</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">full</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">strata_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
 
 <a href="#savana.landsystems.steps.step_accuracy" class="headerlink" title="Permanent link">&para;</a></h2>
 
 
     <div class="doc doc-contents ">
 
-        <p>Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014).</p>
+        <p>Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landsystems/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">full_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014)."""</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"stratified"</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">full</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                  <span class="n">strata_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_estimates</span>
 
-    <span class="k">return</span> <span class="n">step_estimates</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">,</span> <span class="n">full_csv</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landsystems"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">step_estimates</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landsystems"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6480,7 +6640,13 @@ Earth Engine assets (as in the paper's scripts); later steps read them.</p>
 <span class="normal">166</span>
 <span class="normal">167</span>
 <span class="normal">168</span>
-<span class="normal">169</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">sample_years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">2024</span><span class="p">),</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"v5"</span><span class="p">,</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">sample_years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">2024</span><span class="p">),</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"v5"</span><span class="p">,</span>
                          <span class="n">n_per_class</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="n">exclude_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span>
                          <span class="n">double_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2026</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Draw the independent stratified random accuracy sample (FULL and BLIND copies)."""</span>
@@ -6503,10 +6669,16 @@ Earth Engine assets (as in the paper's scripts); later steps read them.</p>
                                                  <span class="n">session</span><span class="o">.</span><span class="n">drive_folder</span><span class="p">,</span> <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"class_code"</span><span class="p">,</span> <span class="s2">"pixels"</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">task</span><span class="p">:</span>
         <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_points_layer</span>
+
+    <span class="n">vectors</span> <span class="o">=</span> <span class="n">sample_points_layer</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">blind</span><span class="p">,</span> <span class="s2">"Accuracy sample (blind, to label)"</span><span class="p">,</span>
+                                  <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">session</span><span class="o">.</span><span class="n">study_name</span><span class="si">}</span><span class="s2">_accuracy_sample_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">_points.geojson"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">StepResult</span><span class="p">(</span>
-        <span class="n">message</span><span class="o">=</span><span class="p">(</span><span class="s2">"Sample drawn with the mapped classes as strata, away from the training points. Share only the "</span>
-                 <span class="s2">"BLIND asset with the interpreters; keep FULL private."</span><span class="p">),</span>
-        <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">tables</span><span class="o">=</span><span class="p">{</span><span class="s2">"strata_pixels"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">}</span> <span class="k">if</span> <span class="n">strata_path</span> <span class="k">else</span> <span class="p">{},</span>
+        <span class="n">message</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_per_class</span><span class="si">}</span><span class="s2"> points per mapped class and year, away from the training points"</span>
+                 <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">", spread over </span><span class="si">{</span><span class="n">n_labellers</span><span class="si">}</span><span class="s2"> interpreter(s)"</span> <span class="k">if</span> <span class="n">n_labellers</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">". The points are on "</span>
+                 <span class="s2">"the map (without the map class). Share only the BLIND asset with the interpreters; keep FULL "</span>
+                 <span class="s2">"private."</span><span class="p">),</span>
+        <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">tables</span><span class="o">=</span><span class="p">{</span><span class="s2">"strata_pixels"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">}</span> <span class="k">if</span> <span class="n">strata_path</span> <span class="k">else</span> <span class="p">{},</span> <span class="n">vectors</span><span class="o">=</span><span class="n">vectors</span><span class="p">,</span>
         <span class="n">outputs</span><span class="o">=</span><span class="p">{</span><span class="s2">"accuracy_full_asset"</span><span class="p">:</span> <span class="n">full_id</span><span class="p">,</span> <span class="s2">"accuracy_blind_asset"</span><span class="p">:</span> <span class="n">blind_id</span><span class="p">,</span> <span class="s2">"strata_csv"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">,</span>
                  <span class="s2">"pixel_km2"</span><span class="p">:</span> <span class="mf">0.0001</span><span class="p">})</span>
 </code></pre></div></td></tr></table></div>
@@ -6780,15 +6952,58 @@ Earth Engine assets (as in the paper's scripts); later steps read them.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landsystems/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">172</span>
-<span class="normal">173</span>
-<span class="normal">174</span>
-<span class="normal">175</span>
-<span class="normal">176</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_labelling_app</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_labelling_app</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Write the blind reference-labelling app (Earth Engine Code Editor) for the sample."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_labelling_app</span> <span class="k">as</span> <span class="n">_app</span>
 
     <span class="k">return</span> <span class="n">_app</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landsystems"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="savana.landsystems.steps.step_own_points" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">step_own_points</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">class_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">year_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">id_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s1">'v5'</span><span class="p">)</span></code>
+
+<a href="#savana.landsystems.steps.step_own_points" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Use your own reference points (field data, another project): read the map class at each point.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>savana/landsystems/steps.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_own_points</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">class_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">year_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                    <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">id_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"v5"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Use your own reference points (field data, another project): read the map class at each point."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">ee</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_own_points</span> <span class="k">as</span> <span class="n">_own</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">points</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Give the points: an Earth Engine asset, a CSV with lon/lat, or a vector file."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_own</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">ee</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">_map_assets</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="p">[</span><span class="n">y</span><span class="p">],</span> <span class="n">tag</span><span class="p">)[</span><span class="n">y</span><span class="p">]),</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"landsystems"</span><span class="p">,</span>
+                <span class="n">points</span><span class="p">,</span> <span class="n">class_field</span><span class="p">,</span> <span class="n">year_field</span><span class="p">,</span> <span class="n">year</span><span class="p">,</span> <span class="n">id_field</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6897,27 +7112,29 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 
 
 <h2 id="savana.landchange.steps.step_accuracy" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">full_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">strata_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="s1">'stratified'</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">full</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">strata_csv</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
 
 <a href="#savana.landchange.steps.step_accuracy" class="headerlink" title="Permanent link">&para;</a></h2>
 
 
     <div class="doc doc-contents ">
 
-        <p>Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014).</p>
+        <p>Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landchange/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">338</span>
-<span class="normal">339</span>
-<span class="normal">340</span>
-<span class="normal">341</span>
-<span class="normal">342</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">full_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Accuracy and area estimates with 95% confidence intervals (Olofsson et al., 2014)."""</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"stratified"</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">full</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                  <span class="n">strata_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accuracy of the maps: Olofsson et al. (2014) for the stratified sample, sample counts for own points."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_estimates</span>
 
-    <span class="k">return</span> <span class="n">step_estimates</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels_csv</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">,</span> <span class="n">full_csv</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landchange"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">step_estimates</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="n">strata_csv</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landchange"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6972,7 +7189,12 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 <span class="normal">250</span>
 <span class="normal">251</span>
 <span class="normal">252</span>
-<span class="normal">253</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">2025</span><span class="p">),</span> <span class="n">n_per_class</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_accuracy_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">2025</span><span class="p">),</span> <span class="n">n_per_class</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
                          <span class="n">exclude_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span> <span class="n">thin_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Stratified random accuracy sample of the annual maps (FULL and BLIND copies)."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">ee</span>
@@ -7000,9 +7222,14 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
                                                  <span class="n">session</span><span class="o">.</span><span class="n">drive_folder</span><span class="p">,</span> <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"class_code"</span><span class="p">,</span> <span class="s2">"pixels"</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">task</span><span class="p">:</span>
         <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_points_layer</span>
+
+    <span class="n">vectors</span> <span class="o">=</span> <span class="n">sample_points_layer</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">blind</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Accuracy sample</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2"> (blind, to label)"</span><span class="p">,</span>
+                                  <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">session</span><span class="o">.</span><span class="n">study_name</span><span class="si">}</span><span class="s2">_hls_accuracy_sample</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">_points.geojson"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">StepResult</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_per_class</span><span class="si">}</span><span class="s2"> random pixels per mapped class in </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">yrs</span><span class="p">))</span><span class="si">}</span><span class="s2">. "</span>
-                               <span class="s2">"Interpreters label the BLIND copy without seeing the map class."</span><span class="p">),</span>
-                      <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">tables</span><span class="o">=</span><span class="p">{</span><span class="s2">"strata_pixels"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">}</span> <span class="k">if</span> <span class="n">strata_path</span> <span class="k">else</span> <span class="p">{},</span>
+                               <span class="s2">"The points are on the map (without the map class). Interpreters label the BLIND "</span>
+                               <span class="s2">"copy without seeing the map class."</span><span class="p">),</span>
+                      <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">tables</span><span class="o">=</span><span class="p">{</span><span class="s2">"strata_pixels"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">}</span> <span class="k">if</span> <span class="n">strata_path</span> <span class="k">else</span> <span class="p">{},</span> <span class="n">vectors</span><span class="o">=</span><span class="n">vectors</span><span class="p">,</span>
                       <span class="n">outputs</span><span class="o">=</span><span class="p">{</span><span class="s2">"accuracy_full_asset"</span><span class="p">:</span> <span class="n">full_id</span><span class="p">,</span> <span class="s2">"accuracy_blind_asset"</span><span class="p">:</span> <span class="n">blind_id</span><span class="p">,</span>
                                <span class="s2">"strata_csv"</span><span class="p">:</span> <span class="n">strata_path</span><span class="p">,</span> <span class="s2">"pixel_km2"</span><span class="p">:</span> <span class="mf">0.0009</span><span class="p">})</span>
 </code></pre></div></td></tr></table></div>
@@ -7175,12 +7402,7 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landchange/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">306</span>
-<span class="normal">307</span>
-<span class="normal">308</span>
-<span class="normal">309</span>
-<span class="normal">310</span>
-<span class="normal">311</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">311</span>
 <span class="normal">312</span>
 <span class="normal">313</span>
 <span class="normal">314</span>
@@ -7197,7 +7419,12 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 <span class="normal">325</span>
 <span class="normal">326</span>
 <span class="normal">327</span>
-<span class="normal">328</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_corroboration</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">samples_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_corroboration</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">samples_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Corroboration rates per stratum and the corroborated change area with 95% CI."""</span>
     <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">samples_folder</span> <span class="ow">or</span> <span class="n">session</span><span class="o">.</span><span class="n">file</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">study_name</span>
@@ -7242,12 +7469,7 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landchange/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">278</span>
-<span class="normal">279</span>
-<span class="normal">280</span>
-<span class="normal">281</span>
-<span class="normal">282</span>
-<span class="normal">283</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">283</span>
 <span class="normal">284</span>
 <span class="normal">285</span>
 <span class="normal">286</span>
@@ -7267,7 +7489,12 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 <span class="normal">300</span>
 <span class="normal">301</span>
 <span class="normal">302</span>
-<span class="normal">303</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_corroboration_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">intervals</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"2017-2021, 2021-2025"</span><span class="p">,</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_corroboration_sample</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">intervals</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"2017-2021, 2021-2025"</span><span class="p">,</span>
                               <span class="n">points_per_stratum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1500</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Sample the four change strata with independent evidence (needs both runs' stacks)."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">ee</span>
@@ -7315,12 +7542,7 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landchange/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">256</span>
-<span class="normal">257</span>
-<span class="normal">258</span>
-<span class="normal">259</span>
-<span class="normal">260</span>
-<span class="normal">261</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">261</span>
 <span class="normal">262</span>
 <span class="normal">263</span>
 <span class="normal">264</span>
@@ -7334,7 +7556,12 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 <span class="normal">272</span>
 <span class="normal">273</span>
 <span class="normal">274</span>
-<span class="normal">275</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_hypothetical_errors</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">transitions_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">accuracy_by_class_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_hypothetical_errors</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">transitions_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">accuracy_by_class_csv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
                              <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Could map errors have produced the category results? Hypothetical vs measured errors."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccuracyResult</span>
@@ -7471,15 +7698,62 @@ clear image per 16 days; its outputs get the suffix <code>_thin16</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>savana/landchange/steps.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">331</span>
-<span class="normal">332</span>
-<span class="normal">333</span>
-<span class="normal">334</span>
-<span class="normal">335</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_labelling_app</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_labelling_app</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Write the blind reference-labelling app (Earth Engine Code Editor) for the sample."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_labelling_app</span> <span class="k">as</span> <span class="n">_app</span>
 
     <span class="k">return</span> <span class="n">_app</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">points_asset</span><span class="p">,</span> <span class="n">n_labellers</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"landchange"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="savana.landchange.steps.step_own_points" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">step_own_points</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">class_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">year_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">id_field</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">thin_days</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+
+<a href="#savana.landchange.steps.step_own_points" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Use your own reference points: read the class of the annual maps at each point.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>savana/landchange/steps.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step_own_points</span><span class="p">(</span><span class="n">session</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">class_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">year_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                    <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">id_field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">thin_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Use your own reference points: read the class of the annual maps at each point."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">ee</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..accuracy.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">step_own_points</span> <span class="k">as</span> <span class="n">_own</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">points</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Give the points: an Earth Engine asset, a CSV with lon/lat, or a vector file."</span><span class="p">)</span>
+    <span class="n">sfx</span> <span class="o">=</span> <span class="n">_suffix</span><span class="p">(</span><span class="n">thin_days</span><span class="p">)</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stack_asset</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">session</span><span class="o">.</span><span class="n">asset</span><span class="p">(</span><span class="sa">f</span><span class="s2">"hls_land_system_stack</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_own</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">stack</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ls_</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"landchange"</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">class_field</span><span class="p">,</span> <span class="n">year_field</span><span class="p">,</span>
+                <span class="n">year</span><span class="p">,</span> <span class="n">id_field</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
