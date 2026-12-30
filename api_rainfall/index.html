@@ -2534,7 +2534,7 @@
         <p><code>RainfallAssessment</code>: the chainable orchestrator tying every
 <code>savana.rainfall</code> stage together, mirroring
 :class:<code>savana.pipeline.SavanaClassifier</code>'s builder pattern.</p>
-<p>Every constructor argument is a default that can be overridden — a
+<p>Every constructor argument is a default that can be overridden- a
 different product catalogue, a different gauge network, a different
 zone scheme, or different application weights all work the same way
 they do calling the individual stage functions directly. This class is
@@ -2575,7 +2575,7 @@ a convenience, not a new capability.</p>
 
 
         <p>Chainable orchestrator for a precipitation product assessment.</p>
-<p>Example (defaults — reproduces the WA study)::</p>
+<p>Example (defaults- reproduces the WA study)::</p>
 <div class="highlight"><pre><span></span><code>ra = (
     RainfallAssessment()
     .get_observations(source="ee_asset")
@@ -3081,7 +3081,7 @@ ra.export_workbook("decision_tool.xlsx")
 <span class="normal">481</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">RainfallAssessment</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Chainable orchestrator for a precipitation product assessment.</span>
 
-<span class="sd">    Example (defaults — reproduces the WA study)::</span>
+<span class="sd">    Example (defaults- reproduces the WA study)::</span>
 
 <span class="sd">        ra = (</span>
 <span class="sd">            RainfallAssessment()</span>
@@ -3166,7 +3166,7 @@ ra.export_workbook("decision_tool.xlsx")
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_ee</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Initialize Earth Engine with this instance's ``ee_project``,</span>
-<span class="sd">        called lazily right before any EE-touching operation — not at</span>
+<span class="sd">        called lazily right before any EE-touching operation- not at</span>
 <span class="sd">        construction time, so a purely offline run (csv observations,</span>
 <span class="sd">        no ``.ingest()``/``.preview_*`` calls) never</span>
 <span class="sd">        prompts for EE auth at all. Safe to call repeatedly; a no-op</span>
@@ -3269,12 +3269,12 @@ ra.export_workbook("decision_tool.xlsx")
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="c1"># ────────────────────────────────────────────────────</span>
-    <span class="c1"># Preview — look before you validate</span>
+    <span class="c1"># Preview- look before you validate</span>
     <span class="c1"># ────────────────────────────────────────────────────</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">preview_stations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zoom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Interactive map of station locations. Works as soon as</span>
-<span class="sd">        stations are set (before ``.get_observations()`` even) — the</span>
+<span class="sd">        stations are set (before ``.get_observations()`` even)- the</span>
 <span class="sd">        first sanity check: are these actually where you think they are?</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">stations</span> <span class="k">as</span> <span class="n">_stations</span>
@@ -3289,7 +3289,7 @@ ra.export_workbook("decision_tool.xlsx")
 
     <span class="k">def</span><span class="w"> </span><span class="nf">preview_observations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">station_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Quick time-series plot of raw GPCC observations. Requires</span>
-<span class="sd">        ``.get_observations()`` to have run — no product data needed."""</span>
+<span class="sd">        ``.get_observations()`` to have run- no product data needed."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">viz</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">obs_df</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -3313,7 +3313,7 @@ ra.export_workbook("decision_tool.xlsx")
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compare_table</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Obs vs. every product's simulated value, side by side — one</span>
+<span class="w">        </span><span class="sd">"""Obs vs. every product's simulated value, side by side- one</span>
 <span class="sd">        row per (station, year, month), GPCC in its own column, one</span>
 <span class="sd">        column per product. The plain "just let me look at the numbers"</span>
 <span class="sd">        table, underlying every bias/KGE/etc. computed later. Requires</span>
@@ -3329,7 +3329,7 @@ ra.export_workbook("decision_tool.xlsx")
             <span class="n">index</span><span class="o">=</span><span class="n">idx_cols</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"product"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"sim_mm_day"</span>
         <span class="p">)</span>
         <span class="c1"># obs_mm_day is identical across products for the same</span>
-        <span class="c1"># station/year/month (it's the same real GPCC observation) —</span>
+        <span class="c1"># station/year/month (it's the same real GPCC observation)-</span>
         <span class="c1"># any one row's value is the right one to pull in as the GPCC column.</span>
         <span class="n">obs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merged_df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">idx_cols</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">idx_cols</span><span class="p">)[</span><span class="s2">"obs_mm_day"</span><span class="p">]</span>
         <span class="n">pivot</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"GPCC"</span><span class="p">,</span> <span class="n">obs</span><span class="p">)</span>
@@ -3346,11 +3346,11 @@ ra.export_workbook("decision_tool.xlsx")
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Interactive map of one product's mean rainfall (``kind=</span>
 <span class="sd">        "daily"`` or ``"annual"``), or its bias against ANOTHER PRODUCT</span>
-<span class="sd">        if ``reference`` is given — a gridded-vs-gridded comparison,</span>
+<span class="sd">        if ``reference`` is given- a gridded-vs-gridded comparison,</span>
 <span class="sd">        never a GPCC comparison (GPCC has no gridded form here).</span>
 
 <span class="sd">        Set ``show_gpcc=True`` to overlay real GPCC station values (not</span>
-<span class="sd">        a rasterized surface — the true point observations, colored on</span>
+<span class="sd">        a rasterized surface- the true point observations, colored on</span>
 <span class="sd">        the same scale as the raster) on top of the mean map. Requires</span>
 <span class="sd">        ``.get_observations()`` to have already run. Ignored when</span>
 <span class="sd">        ``reference`` is also given (the overlay only applies to the</span>
@@ -3406,7 +3406,7 @@ ra.export_workbook("decision_tool.xlsx")
 
     <span class="k">def</span><span class="w"> </span><span class="nf">preview_station_bias</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">product</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zoom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Interactive map of per-station bias against REAL GPCC</span>
-<span class="sd">        observations for one product — the actual "does this agree with</span>
+<span class="sd">        observations for one product- the actual "does this agree with</span>
 <span class="sd">        ground truth, and where" spatial check. Requires ``.merge()``</span>
 <span class="sd">        (or ``.validate()``, which calls it) to have run.</span>
 <span class="sd">        """</span>
@@ -3570,7 +3570,7 @@ ra.export_workbook("decision_tool.xlsx")
 
     <div class="doc doc-contents ">
 
-        <p>Obs vs. every product's simulated value, side by side — one
+        <p>Obs vs. every product's simulated value, side by side- one
 row per (station, year, month), GPCC in its own column, one
 column per product. The plain "just let me look at the numbers"
 table, underlying every bias/KGE/etc. computed later. Requires
@@ -3601,7 +3601,7 @@ table, underlying every bias/KGE/etc. computed later. Requires
 <span class="normal">270</span>
 <span class="normal">271</span>
 <span class="normal">272</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compare_table</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Obs vs. every product's simulated value, side by side — one</span>
+<span class="w">    </span><span class="sd">"""Obs vs. every product's simulated value, side by side- one</span>
 <span class="sd">    row per (station, year, month), GPCC in its own column, one</span>
 <span class="sd">    column per product. The plain "just let me look at the numbers"</span>
 <span class="sd">    table, underlying every bias/KGE/etc. computed later. Requires</span>
@@ -3617,7 +3617,7 @@ table, underlying every bias/KGE/etc. computed later. Requires
         <span class="n">index</span><span class="o">=</span><span class="n">idx_cols</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"product"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"sim_mm_day"</span>
     <span class="p">)</span>
     <span class="c1"># obs_mm_day is identical across products for the same</span>
-    <span class="c1"># station/year/month (it's the same real GPCC observation) —</span>
+    <span class="c1"># station/year/month (it's the same real GPCC observation)-</span>
     <span class="c1"># any one row's value is the right one to pull in as the GPCC column.</span>
     <span class="n">obs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merged_df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">idx_cols</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">idx_cols</span><span class="p">)[</span><span class="s2">"obs_mm_day"</span><span class="p">]</span>
     <span class="n">pivot</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"GPCC"</span><span class="p">,</span> <span class="n">obs</span><span class="p">)</span>
@@ -3690,10 +3690,10 @@ it) to have run.</p>
 
         <p>Interactive map of one product's mean rainfall (<code>kind=
 "daily"</code> or <code>"annual"</code>), or its bias against ANOTHER PRODUCT
-if <code>reference</code> is given — a gridded-vs-gridded comparison,
+if <code>reference</code> is given- a gridded-vs-gridded comparison,
 never a GPCC comparison (GPCC has no gridded form here).</p>
 <p>Set <code>show_gpcc=True</code> to overlay real GPCC station values (not
-a rasterized surface — the true point observations, colored on
+a rasterized surface- the true point observations, colored on
 the same scale as the raster) on top of the mean map. Requires
 <code>.get_observations()</code> to have already run. Ignored when
 <code>reference</code> is also given (the overlay only applies to the
@@ -3781,11 +3781,11 @@ single-product mean map).</p>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Interactive map of one product's mean rainfall (``kind=</span>
 <span class="sd">    "daily"`` or ``"annual"``), or its bias against ANOTHER PRODUCT</span>
-<span class="sd">    if ``reference`` is given — a gridded-vs-gridded comparison,</span>
+<span class="sd">    if ``reference`` is given- a gridded-vs-gridded comparison,</span>
 <span class="sd">    never a GPCC comparison (GPCC has no gridded form here).</span>
 
 <span class="sd">    Set ``show_gpcc=True`` to overlay real GPCC station values (not</span>
-<span class="sd">    a rasterized surface — the true point observations, colored on</span>
+<span class="sd">    a rasterized surface- the true point observations, colored on</span>
 <span class="sd">    the same scale as the raster) on top of the mean map. Requires</span>
 <span class="sd">    ``.get_observations()`` to have already run. Ignored when</span>
 <span class="sd">    ``reference`` is also given (the overlay only applies to the</span>
@@ -3856,7 +3856,7 @@ single-product mean map).</p>
     <div class="doc doc-contents ">
 
         <p>Quick time-series plot of raw GPCC observations. Requires
-<code>.get_observations()</code> to have run — no product data needed.</p>
+<code>.get_observations()</code> to have run- no product data needed.</p>
 
 
             <details class="mkdocstrings-source">
@@ -3872,7 +3872,7 @@ single-product mean map).</p>
 <span class="normal">234</span>
 <span class="normal">235</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preview_observations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">station_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quick time-series plot of raw GPCC observations. Requires</span>
-<span class="sd">    ``.get_observations()`` to have run — no product data needed."""</span>
+<span class="sd">    ``.get_observations()`` to have run- no product data needed."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">viz</span>
 
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">obs_df</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -3898,7 +3898,7 @@ single-product mean map).</p>
     <div class="doc doc-contents ">
 
         <p>Interactive map of per-station bias against REAL GPCC
-observations for one product — the actual "does this agree with
+observations for one product- the actual "does this agree with
 ground truth, and where" spatial check. Requires <code>.merge()</code>
 (or <code>.validate()</code>, which calls it) to have run.</p>
 
@@ -3917,7 +3917,7 @@ ground truth, and where" spatial check. Requires <code>.merge()</code>
 <span class="normal">352</span>
 <span class="normal">353</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preview_station_bias</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">product</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zoom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Interactive map of per-station bias against REAL GPCC</span>
-<span class="sd">    observations for one product — the actual "does this agree with</span>
+<span class="sd">    observations for one product- the actual "does this agree with</span>
 <span class="sd">    ground truth, and where" spatial check. Requires ``.merge()``</span>
 <span class="sd">    (or ``.validate()``, which calls it) to have run.</span>
 <span class="sd">    """</span>
@@ -3944,7 +3944,7 @@ ground truth, and where" spatial check. Requires <code>.merge()</code>
     <div class="doc doc-contents ">
 
         <p>Interactive map of station locations. Works as soon as
-stations are set (before <code>.get_observations()</code> even) — the
+stations are set (before <code>.get_observations()</code> even)- the
 first sanity check: are these actually where you think they are?</p>
 
 
@@ -3965,7 +3965,7 @@ first sanity check: are these actually where you think they are?</p>
 <span class="normal">223</span>
 <span class="normal">224</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preview_stations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zoom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Interactive map of station locations. Works as soon as</span>
-<span class="sd">    stations are set (before ``.get_observations()`` even) — the</span>
+<span class="sd">    stations are set (before ``.get_observations()`` even)- the</span>
 <span class="sd">    first sanity check: are these actually where you think they are?</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">stations</span> <span class="k">as</span> <span class="n">_stations</span>
@@ -4049,19 +4049,19 @@ first sanity check: are these actually where you think they are?</p>
     <div class="doc doc-contents ">
 
         <p>Validate one or more precipitation products against GPCC gauge
-observations at one or more stations, over a chosen year range —
+observations at one or more stations, over a chosen year range-
 the one-call version of the whole assessment, matching the original
 paper's exact logic (16 WA stations, 6 products, 2001-2020) as the
 default, everything else overridable by simple parameters.</p>
 <p>This is the function to reach for first. It does exactly what the
-original per-station CSV workflow did — extract each requested
+original per-station CSV workflow did- extract each requested
 product at each requested station, save/reuse a per-product CSV
 (<code>cache_dir/precip_extraction_&lt;PRODUCT&gt;.csv</code>, same as before),
 merge against GPCC observations
 (<code>cache_dir/gpcc_obs_&lt;start&gt;_&lt;end&gt;.csv</code>), and write the same
 result CSVs the original scripts did (<code>validation_by_zone.csv</code>,
 <code>validation_overall.csv</code>, <code>product_ranking.csv</code>,
-<code>threshold_sensitivity.csv</code>) — just wrapped in one call instead of
+<code>threshold_sensitivity.csv</code>)- just wrapped in one call instead of
 six separate scripts.</p>
 
 
@@ -4088,7 +4088,7 @@ six separate scripts.</p>
 - <code>None</code> (default): the 16 WA GPCC stations from the paper.
 - a <code>stations_df</code>, a path to a <code>.geojson</code>/<code>.csv</code> file
   of station points, a list of <code>(lon, lat)</code> tuples, or a
-  single <code>(lon, lat)</code> tuple — see
+  single <code>(lon, lat)</code> tuple- see
   :func:<code>savana.rainfall.stations.load_stations_any</code> for
   the full list of accepted shapes. Works the same whether
   you give it 1 station or 100.</p>
@@ -4124,7 +4124,7 @@ in :data:<code>config.DEFAULT_PRODUCTS</code>. Any subset works.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>inclusive year range (plain ints — the
+                <p>inclusive year range (plain ints- the
 paper used 2001-2020; pick whatever you need).</p>
               </div>
             </td>
@@ -4141,10 +4141,10 @@ paper used 2001-2020; pick whatever you need).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>where GPCC observations come from —
+                <p>where GPCC observations come from-
 <code>"ee_asset"</code> (fast, only covers the 16 WA stations),
 <code>"download"</code> (slower, works for any station anywhere),
-or <code>"csv"</code> (use <code>obs_csv=</code> — you already have one).
+or <code>"csv"</code> (use <code>obs_csv=</code>- you already have one).
 Defaults to
 <code>"ee_asset"</code> when <code>stations</code> is the WA default (fastest
 path for the paper's own network) and <code>"download"</code>
@@ -4233,10 +4233,10 @@ metrics. Defaults to the WMO standard (1.0 mm/day).</p>
               <div class="doc-md-description">
                 <p>Google Cloud project registered for Earth Engine use
 (only needed for <code>obs_source="ee_asset"</code> or the default
-Earth Engine ingestion — not needed at all if you only use
+Earth Engine ingestion- not needed at all if you only use
 <code>obs_source="csv"</code>). If omitted, uses whatever
 is already configured for the environment (see
-<code>savana.ee_init.initialize</code>) — set this explicitly if
+<code>savana.ee_init.initialize</code>)- set this explicitly if
 you have more than one Google Cloud project and the wrong
 one keeps getting picked up.</p>
               </div>
@@ -4263,7 +4263,7 @@ one keeps getting picked up.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A fully populated :class:<code>RainfallAssessment</code> — inspect</p>
+                <p>A fully populated :class:<code>RainfallAssessment</code>- inspect</p>
               </div>
             </td>
           </tr>
@@ -4515,20 +4515,20 @@ print(result.validation_overall_df)
     <span class="n">ee_project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Validate one or more precipitation products against GPCC gauge</span>
-<span class="sd">    observations at one or more stations, over a chosen year range —</span>
+<span class="sd">    observations at one or more stations, over a chosen year range-</span>
 <span class="sd">    the one-call version of the whole assessment, matching the original</span>
 <span class="sd">    paper's exact logic (16 WA stations, 6 products, 2001-2020) as the</span>
 <span class="sd">    default, everything else overridable by simple parameters.</span>
 
 <span class="sd">    This is the function to reach for first. It does exactly what the</span>
-<span class="sd">    original per-station CSV workflow did — extract each requested</span>
+<span class="sd">    original per-station CSV workflow did- extract each requested</span>
 <span class="sd">    product at each requested station, save/reuse a per-product CSV</span>
 <span class="sd">    (``cache_dir/precip_extraction_&lt;PRODUCT&gt;.csv``, same as before),</span>
 <span class="sd">    merge against GPCC observations</span>
 <span class="sd">    (``cache_dir/gpcc_obs_&lt;start&gt;_&lt;end&gt;.csv``), and write the same</span>
 <span class="sd">    result CSVs the original scripts did (``validation_by_zone.csv``,</span>
 <span class="sd">    ``validation_overall.csv``, ``product_ranking.csv``,</span>
-<span class="sd">    ``threshold_sensitivity.csv``) — just wrapped in one call instead of</span>
+<span class="sd">    ``threshold_sensitivity.csv``)- just wrapped in one call instead of</span>
 <span class="sd">    six separate scripts.</span>
 
 <span class="sd">    Args:</span>
@@ -4536,19 +4536,19 @@ print(result.validation_overall_df)
 <span class="sd">            - ``None`` (default): the 16 WA GPCC stations from the paper.</span>
 <span class="sd">            - a ``stations_df``, a path to a ``.geojson``/``.csv`` file</span>
 <span class="sd">              of station points, a list of ``(lon, lat)`` tuples, or a</span>
-<span class="sd">              single ``(lon, lat)`` tuple — see</span>
+<span class="sd">              single ``(lon, lat)`` tuple- see</span>
 <span class="sd">              :func:`savana.rainfall.stations.load_stations_any` for</span>
 <span class="sd">              the full list of accepted shapes. Works the same whether</span>
 <span class="sd">              you give it 1 station or 100.</span>
 <span class="sd">        products: which products to check, by name (e.g.</span>
 <span class="sd">            ``["CHIRPS", "GPM_IMERG"]``). ``None`` (default) uses all 6</span>
 <span class="sd">            in :data:`config.DEFAULT_PRODUCTS`. Any subset works.</span>
-<span class="sd">        start_year, end_year: inclusive year range (plain ints — the</span>
+<span class="sd">        start_year, end_year: inclusive year range (plain ints- the</span>
 <span class="sd">            paper used 2001-2020; pick whatever you need).</span>
-<span class="sd">        obs_source: where GPCC observations come from —</span>
+<span class="sd">        obs_source: where GPCC observations come from-</span>
 <span class="sd">            ``"ee_asset"`` (fast, only covers the 16 WA stations),</span>
 <span class="sd">            ``"download"`` (slower, works for any station anywhere),</span>
-<span class="sd">            or ``"csv"`` (use ``obs_csv=`` — you already have one).</span>
+<span class="sd">            or ``"csv"`` (use ``obs_csv=``- you already have one).</span>
 <span class="sd">            Defaults to</span>
 <span class="sd">            ``"ee_asset"`` when ``stations`` is the WA default (fastest</span>
 <span class="sd">            path for the paper's own network) and ``"download"``</span>
@@ -4565,15 +4565,15 @@ print(result.validation_overall_df)
 <span class="sd">            metrics. Defaults to the WMO standard (1.0 mm/day).</span>
 <span class="sd">        ee_project: Google Cloud project registered for Earth Engine use</span>
 <span class="sd">            (only needed for ``obs_source="ee_asset"`` or the default</span>
-<span class="sd">            Earth Engine ingestion — not needed at all if you only use</span>
+<span class="sd">            Earth Engine ingestion- not needed at all if you only use</span>
 <span class="sd">            ``obs_source="csv"``). If omitted, uses whatever</span>
 <span class="sd">            is already configured for the environment (see</span>
-<span class="sd">            ``savana.ee_init.initialize``) — set this explicitly if</span>
+<span class="sd">            ``savana.ee_init.initialize``)- set this explicitly if</span>
 <span class="sd">            you have more than one Google Cloud project and the wrong</span>
 <span class="sd">            one keeps getting picked up.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        A fully populated :class:`RainfallAssessment` — inspect</span>
+<span class="sd">        A fully populated :class:`RainfallAssessment`- inspect</span>
 <span class="sd">        ``.validation_by_zone_df`` / ``.validation_overall_df``</span>
 <span class="sd">        directly, or call ``.summarize()``, ``.answer("...")``,</span>
 <span class="sd">        ``.show()``, ``.export_workbook(...)`` on it, same as building</span>
@@ -4636,7 +4636,7 @@ print(result.validation_overall_df)
         <span class="n">obs_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"start_year"</span><span class="p">:</span> <span class="n">start_year</span><span class="p">,</span> <span class="s2">"end_year"</span><span class="p">:</span> <span class="n">end_year</span><span class="p">}</span>
         <span class="k">if</span> <span class="n">cache_path</span><span class="p">:</span>
             <span class="n">obs_kwargs</span><span class="p">[</span><span class="s2">"data_dir"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cache_path</span>
-    <span class="c1"># "ee_asset" takes no year kwargs — filtered to the requested range below instead</span>
+    <span class="c1"># "ee_asset" takes no year kwargs- filtered to the requested range below instead</span>
 
     <span class="n">ra</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">obs_source</span><span class="p">,</span> <span class="o">**</span><span class="n">obs_kwargs</span><span class="p">)</span>
     <span class="n">ra</span><span class="o">.</span><span class="n">obs_df</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">obs_df</span><span class="p">[</span>
@@ -4815,7 +4815,7 @@ different gauge network.</p>
     <div class="doc doc-contents first">
 
         <p>Gauge station metadata and precipitation observation loading.</p>
-<p>Every function here works on an arbitrary <code>stations_df</code> — a
+<p>Every function here works on an arbitrary <code>stations_df</code>- a
 <code>pandas.DataFrame</code> with at minimum <code>station_id, lon, lat</code> columns
 (<code>station_name</code>, <code>elevation_m</code>, <code>source</code> are recommended but not
 required). <code>savana.rainfall.config.default_stations_wa()</code> supplies the
@@ -4826,13 +4826,13 @@ DataFrame in that shape and passing it as <code>stations_df=</code> throughout.<
 <p>Four ways to get observations, in increasing order of "how much can
 this handle a station set that isn't the WA 16":</p>
 <ol>
-<li>:func:<code>load_stations_from_csv</code> — you already have your own
+<li>:func:<code>load_stations_from_csv</code>- you already have your own
    station metadata + observation CSVs. Fully general.</li>
-<li>:func:<code>download_gpcc</code> — downloads the public GPCC Full Data Daily
+<li>:func:<code>download_gpcc</code>- downloads the public GPCC Full Data Daily
    v2022 archive and extracts at whatever station coordinates you
    give it. Fully general, works for any station anywhere GPCC has
    coverage, but downloads ~440 MB and is slow the first time.</li>
-<li>:func:<code>load_gpcc_obs_from_asset</code> — fast, but only returns rows for
+<li>:func:<code>load_gpcc_obs_from_asset</code>- fast, but only returns rows for
    station_ids that exist in the given EE table asset. The packaged
    default asset (:data:<code>config.DEFAULT_GPCC_ASSET_WA</code>) covers only the
    16 WA stations; point <code>asset_id</code> at your own pre-extracted table
@@ -4876,7 +4876,7 @@ every resulting metric meaningless.</p>
 
         <p>Download the public GPCC archive and extract at any station set.</p>
 <p>Works for any <code>stations_df</code> (defaults to the WA 16), anywhere the
-GPCC 1.0-degree grid has coverage — this is the fully general path,
+GPCC 1.0-degree grid has coverage- this is the fully general path,
 unlike :func:<code>load_gpcc_obs_from_asset</code> which only covers whatever
 stations happen to already be in an EE asset.</p>
 <p>Downloads are cached: files already present in <code>data_dir</code> are
@@ -5077,7 +5077,7 @@ files after extraction to save disk space (~20 MB/year).</p>
 <span class="w">    </span><span class="sd">"""Download the public GPCC archive and extract at any station set.</span>
 
 <span class="sd">    Works for any ``stations_df`` (defaults to the WA 16), anywhere the</span>
-<span class="sd">    GPCC 1.0-degree grid has coverage — this is the fully general path,</span>
+<span class="sd">    GPCC 1.0-degree grid has coverage- this is the fully general path,</span>
 <span class="sd">    unlike :func:`load_gpcc_obs_from_asset` which only covers whatever</span>
 <span class="sd">    stations happen to already be in an EE asset.</span>
 
@@ -5203,11 +5203,11 @@ files after extraction to save disk space (~20 MB/year).</p>
             <td>
               <div class="doc-md-description">
                 <p>one of
-- <code>"download"</code> (default): :func:<code>download_gpcc</code> — fully
+- <code>"download"</code> (default): :func:<code>download_gpcc</code>- fully
   general, works for any station, slow on first run.
-- <code>"ee_asset"</code>: :func:<code>load_gpcc_obs_from_asset</code> — fast,
+- <code>"ee_asset"</code>: :func:<code>load_gpcc_obs_from_asset</code>- fast,
   limited to whatever stations are already in the asset.
-- <code>"csv"</code>: :func:<code>load_stations_from_csv</code>'s obs half —
+- <code>"csv"</code>: :func:<code>load_stations_from_csv</code>'s obs half-
   requires <code>obs_csv=</code> in <code>kwargs</code>.</p>
               </div>
             </td>
@@ -5304,11 +5304,11 @@ files after extraction to save disk space (~20 MB/year).</p>
 <span class="sd">    Args:</span>
 <span class="sd">        stations_df: defaults to :func:`config.default_stations_wa`.</span>
 <span class="sd">        source: one of</span>
-<span class="sd">            - ``"download"`` (default): :func:`download_gpcc` — fully</span>
+<span class="sd">            - ``"download"`` (default): :func:`download_gpcc`- fully</span>
 <span class="sd">              general, works for any station, slow on first run.</span>
-<span class="sd">            - ``"ee_asset"``: :func:`load_gpcc_obs_from_asset` — fast,</span>
+<span class="sd">            - ``"ee_asset"``: :func:`load_gpcc_obs_from_asset`- fast,</span>
 <span class="sd">              limited to whatever stations are already in the asset.</span>
-<span class="sd">            - ``"csv"``: :func:`load_stations_from_csv`'s obs half —</span>
+<span class="sd">            - ``"csv"``: :func:`load_stations_from_csv`'s obs half-</span>
 <span class="sd">              requires ``obs_csv=`` in ``kwargs``.</span>
 <span class="sd">        **kwargs: forwarded to the selected loader.</span>
 
@@ -5360,7 +5360,7 @@ files after extraction to save disk space (~20 MB/year).</p>
 <p>Fast (no download, no NetCDF processing) but only returns rows for
 <code>station_id</code> values that already exist in the asset. Any station in
 <code>stations_df</code> not found in the asset is reported via a printed
-warning, not silently dropped without explanation — use
+warning, not silently dropped without explanation- use
 :func:<code>download_gpcc</code> for those instead, or build your own asset with
 <code>station_id, year, month, obs_mm_day</code> columns and pass its ID here.</p>
 
@@ -5402,7 +5402,7 @@ warning, not silently dropped without explanation — use
               <div class="doc-md-description">
                 <p>EE table asset ID. Defaults to
 :data:<code>config.DEFAULT_GPCC_ASSET_WA</code>, which only covers the
-16 default WA stations — pass your own asset_id for any
+16 default WA stations- pass your own asset_id for any
 other station set.</p>
               </div>
             </td>
@@ -5508,7 +5508,7 @@ other station set.</p>
 <span class="sd">    Fast (no download, no NetCDF processing) but only returns rows for</span>
 <span class="sd">    ``station_id`` values that already exist in the asset. Any station in</span>
 <span class="sd">    ``stations_df`` not found in the asset is reported via a printed</span>
-<span class="sd">    warning, not silently dropped without explanation — use</span>
+<span class="sd">    warning, not silently dropped without explanation- use</span>
 <span class="sd">    :func:`download_gpcc` for those instead, or build your own asset with</span>
 <span class="sd">    ``station_id, year, month, obs_mm_day`` columns and pass its ID here.</span>
 
@@ -5516,7 +5516,7 @@ other station set.</p>
 <span class="sd">        stations_df: defaults to :func:`config.default_stations_wa`.</span>
 <span class="sd">        asset_id: EE table asset ID. Defaults to</span>
 <span class="sd">            :data:`config.DEFAULT_GPCC_ASSET_WA`, which only covers the</span>
-<span class="sd">            16 default WA stations — pass your own asset_id for any</span>
+<span class="sd">            16 default WA stations- pass your own asset_id for any</span>
 <span class="sd">            other station set.</span>
 
 <span class="sd">    Returns:</span>
@@ -5585,7 +5585,7 @@ other station set.</p>
     <div class="doc doc-contents ">
 
         <p>Turn almost anything describing station locations into a proper
-<code>stations_df</code> — the single entry point every high-level function
+<code>stations_df</code>- the single entry point every high-level function
 (:func:<code>savana.rainfall.pipeline.validate_against_gpcc</code>) uses so a
 user never has to hand-build a DataFrame just to try one station.</p>
 
@@ -5604,7 +5604,7 @@ user never has to hand-build a DataFrame just to try one station.</p>
   :func:<code>load_stations_from_csv</code>'s station-table shape.</li>
 <li>a list of <code>(lon, lat)</code> or <code>(station_id, lon, lat)</code> tuples,
   or a list of dicts with at least <code>lon</code>/<code>lat</code> keys.</li>
-<li>a single station as <code>(lon, lat)</code> or <code>[lon, lat]</code> — both a
+<li>a single station as <code>(lon, lat)</code> or <code>[lon, lat]</code>- both a
   tuple and a plain 2-element list work.</li>
 </ul>
 </details>
@@ -5726,7 +5726,7 @@ user never has to hand-build a DataFrame just to try one station.</p>
 <span class="normal">133</span>
 <span class="normal">134</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_stations_any</span><span class="p">(</span><span class="n">stations</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Turn almost anything describing station locations into a proper</span>
-<span class="sd">    ``stations_df`` — the single entry point every high-level function</span>
+<span class="sd">    ``stations_df``- the single entry point every high-level function</span>
 <span class="sd">    (:func:`savana.rainfall.pipeline.validate_against_gpcc`) uses so a</span>
 <span class="sd">    user never has to hand-build a DataFrame just to try one station.</span>
 
@@ -5742,7 +5742,7 @@ user never has to hand-build a DataFrame just to try one station.</p>
 <span class="sd">          :func:`load_stations_from_csv`'s station-table shape.</span>
 <span class="sd">        - a list of ``(lon, lat)`` or ``(station_id, lon, lat)`` tuples,</span>
 <span class="sd">          or a list of dicts with at least ``lon``/``lat`` keys.</span>
-<span class="sd">        - a single station as ``(lon, lat)`` or ``[lon, lat]`` — both a</span>
+<span class="sd">        - a single station as ``(lon, lat)`` or ``[lon, lat]``- both a</span>
 <span class="sd">          tuple and a plain 2-element list work.</span>
 
 <span class="sd">    Returns:</span>
@@ -5840,7 +5840,7 @@ user never has to hand-build a DataFrame just to try one station.</p>
 <code>obs_csv</code>, if given, must have columns
 <code>station_id, year, month, obs_mm_day</code>.</p>
 <p>This is the fully general entry point for a station network that
-isn't West Africa's 16 GPCC stations at all — bring your own gauge
+isn't West Africa's 16 GPCC stations at all- bring your own gauge
 metadata and (optionally) your own already-extracted observations.</p>
 
 
@@ -5890,7 +5890,7 @@ metadata and (optionally) your own already-extracted observations.</p>
 <span class="sd">    ``station_id, year, month, obs_mm_day``.</span>
 
 <span class="sd">    This is the fully general entry point for a station network that</span>
-<span class="sd">    isn't West Africa's 16 GPCC stations at all — bring your own gauge</span>
+<span class="sd">    isn't West Africa's 16 GPCC stations at all- bring your own gauge</span>
 <span class="sd">    metadata and (optionally) your own already-extracted observations.</span>
 <span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -5932,7 +5932,7 @@ metadata and (optionally) your own already-extracted observations.</p>
 
     <div class="doc doc-contents ">
 
-        <p>A quick interactive map of station locations — the first thing to
+        <p>A quick interactive map of station locations- the first thing to
 check before extracting or validating anything: "are these actually
 where I think they are?"</p>
 
@@ -6081,7 +6081,7 @@ where I think they are?"</p>
 <span class="normal">270</span>
 <span class="normal">271</span>
 <span class="normal">272</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preview_map</span><span class="p">(</span><span class="n">stations_df</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zoom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A quick interactive map of station locations — the first thing to</span>
+<span class="w">    </span><span class="sd">"""A quick interactive map of station locations- the first thing to</span>
 <span class="sd">    check before extracting or validating anything: "are these actually</span>
 <span class="sd">    where I think they are?"</span>
 
@@ -6131,8 +6131,8 @@ where I think they are?"</p>
 
         <p>Convert any stations DataFrame to an <code>ee.FeatureCollection</code> of points.</p>
 <p>Works for any <code>stations_df</code> meeting :data:<code>REQUIRED_STATION_COLUMNS</code>
-— not specific to the WA network. Extra columns are copied through
-as feature properties.</p>
+- not specific to the WA network. Extra columns are copied through
+ as feature properties.</p>
 
 
             <details class="mkdocstrings-source">
@@ -6159,7 +6159,7 @@ as feature properties.</p>
 <span class="w">    </span><span class="sd">"""Convert any stations DataFrame to an ``ee.FeatureCollection`` of points.</span>
 
 <span class="sd">    Works for any ``stations_df`` meeting :data:`REQUIRED_STATION_COLUMNS`</span>
-<span class="sd">    — not specific to the WA network. Extra columns are copied through</span>
+<span class="sd">   - not specific to the WA network. Extra columns are copied through</span>
 <span class="sd">    as feature properties.</span>
 <span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">ee</span>
@@ -11192,20 +11192,20 @@ support workbook.</p>
 <ul>
 <li><code>"fixed"</code> (default): each metric normalised against a fixed
   plausible range (KGE against -1..1, NSE against -5..1, |PBIAS|
-  against 0..60, etc — see
+  against 0..60, etc- see
   :data:<code>savana.rainfall.config.DEFAULT_NORMALIZATION_BOUNDS</code>). This is
-  what the shipped decision workbook and reported figures actually use
-  — verified by reproducing <code>WA_Precipitation_Decision_Tool_v2.xlsx</code>'s
+  what the shipped decision workbook and reported figures actually use</li>
+<li>verified by reproducing <code>WA_Precipitation_Decision_Tool_v2.xlsx</code>'s
   SELECTOR-sheet scores exactly (Fire-risk x Saharian x CHIRPS = 0.7551).</li>
 <li><code>"zone_relative"</code>: per-zone min-max across whatever products are
   being compared, matching the manuscript's written formula (section
-  2.6). Scale-invariant — recommended if you add/remove products from
+  2.6). Scale-invariant- recommended if you add/remove products from
   the default six, since fixed bounds were tuned for the original
   product set's plausible range.</li>
 </ul>
 <p>:func:<code>build_workbook</code> writes a live spreadsheet tool (data-validation
 dropdowns + INDEX/MATCH formulas that recompute instantly), not a
-static report — the same design as the current
+static report- the same design as the current
 <code>WA_Precipitation_Decision_Tool_v2.xlsx</code>, generalised to any
 products/zones/apps rather than hardcoded to the WA six.</p>
 
@@ -11287,7 +11287,7 @@ zone). Returns <code>(product, score)</code> or <code>(None, None)</code> if no 
         <p>Write the interactive decision-support workbook.</p>
 <p>Sheet layout matches the current (v2) design: flat <code>DATA_*</code> sheets
 holding the real numbers, <code>APP_WEIGHTS</code> as a visible reference
-table, <code>SCORES</code> (flat app/zone/product/score — restores
+table, <code>SCORES</code> (flat app/zone/product/score- restores
 compatibility with <code>fig_application_rankings_v4.py</code>, which reads
 this exact sheet name/shape), and two live sheets driven by
 data-validation dropdowns + <code>INDEX</code>/<code>MATCH</code> formulas:
@@ -11347,7 +11347,7 @@ and <code>SCORECARD</code> (pick a zone + product, see its raw metrics).</p>
               <div class="doc-md-description">
                 <p>optional
 companion tables (validate_overall, rank_products,
-threshold_sensitivity outputs) — written as-is if given.</p>
+threshold_sensitivity outputs)- written as-is if given.</p>
               </div>
             </td>
             <td>
@@ -11626,7 +11626,7 @@ given.</p>
 
 <span class="sd">    Sheet layout matches the current (v2) design: flat ``DATA_*`` sheets</span>
 <span class="sd">    holding the real numbers, ``APP_WEIGHTS`` as a visible reference</span>
-<span class="sd">    table, ``SCORES`` (flat app/zone/product/score — restores</span>
+<span class="sd">    table, ``SCORES`` (flat app/zone/product/score- restores</span>
 <span class="sd">    compatibility with ``fig_application_rankings_v4.py``, which reads</span>
 <span class="sd">    this exact sheet name/shape), and two live sheets driven by</span>
 <span class="sd">    data-validation dropdowns + ``INDEX``/``MATCH`` formulas:</span>
@@ -11639,7 +11639,7 @@ given.</p>
 <span class="sd">            :func:`savana.rainfall.validation.validate_by_zone`.</span>
 <span class="sd">        validation_overall_df, ranking_df, threshold_df: optional</span>
 <span class="sd">            companion tables (validate_overall, rank_products,</span>
-<span class="sd">            threshold_sensitivity outputs) — written as-is if given.</span>
+<span class="sd">            threshold_sensitivity outputs)- written as-is if given.</span>
 <span class="sd">        scores_df: from :func:`score_products`. Computed automatically</span>
 <span class="sd">            from ``validation_by_zone_df`` + ``app_weights`` if not</span>
 <span class="sd">            given.</span>
@@ -11761,7 +11761,7 @@ given.</p>
         <span class="n">ws_sel</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="n">header_row</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">header_fill</span>
 
     <span class="c1"># Helper lookup table (hidden columns J:M): app, zone, product, score,</span>
-    <span class="c1"># plus a concatenated key — same shape as the SCORES sheet, written</span>
+    <span class="c1"># plus a concatenated key- same shape as the SCORES sheet, written</span>
     <span class="c1"># again here so SELECTOR's formulas don't depend on sheet order.</span>
     <span class="n">key_col</span><span class="p">,</span> <span class="n">app_col</span><span class="p">,</span> <span class="n">zone_col</span><span class="p">,</span> <span class="n">prod_col</span><span class="p">,</span> <span class="n">score_col</span> <span class="o">=</span> <span class="s2">"J"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"N"</span>
     <span class="n">ws_sel</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">app_col</span><span class="si">}</span><span class="s2">1"</span><span class="p">],</span> <span class="n">ws_sel</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">zone_col</span><span class="si">}</span><span class="s2">1"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"app"</span><span class="p">,</span> <span class="s2">"zone"</span>
@@ -11894,7 +11894,7 @@ by default).</p>
                 <p><code>{application_name: {metric: weight, ...}}</code>, weights
 summing to 1.0 per application. Defaults to
 :data:<code>config.DEFAULT_APP_WEIGHTS</code> (the 7 conservation/
-water-management applications) — pass your own for
+water-management applications)- pass your own for
 different applications or priorities.</p>
               </div>
             </td>
@@ -11913,7 +11913,7 @@ different applications or priorities.</p>
               <div class="doc-md-description">
                 <p><code>"fixed"</code> (default, matches shipped results) or
 <code>"zone_relative"</code> (matches the manuscript's written
-formula — see module docstring).</p>
+formula- see module docstring).</p>
               </div>
             </td>
             <td>
@@ -11947,7 +11947,7 @@ formula — see module docstring).</p>
             <td>
               <div class="doc-md-description">
                 <p>columns identifying each row's context (default:
-<code>["zone"]</code> if present, else none — i.e. pooled).</p>
+<code>["zone"]</code> if present, else none- i.e. pooled).</p>
               </div>
             </td>
             <td>
@@ -12093,15 +12093,15 @@ formula — see module docstring).</p>
 <span class="sd">        weights: ``{application_name: {metric: weight, ...}}``, weights</span>
 <span class="sd">            summing to 1.0 per application. Defaults to</span>
 <span class="sd">            :data:`config.DEFAULT_APP_WEIGHTS` (the 7 conservation/</span>
-<span class="sd">            water-management applications) — pass your own for</span>
+<span class="sd">            water-management applications)- pass your own for</span>
 <span class="sd">            different applications or priorities.</span>
 <span class="sd">        normalization: ``"fixed"`` (default, matches shipped results) or</span>
 <span class="sd">            ``"zone_relative"`` (matches the manuscript's written</span>
-<span class="sd">            formula — see module docstring).</span>
+<span class="sd">            formula- see module docstring).</span>
 <span class="sd">        bounds: only used when ``normalization="fixed"``. Defaults to</span>
 <span class="sd">            :data:`config.DEFAULT_NORMALIZATION_BOUNDS`.</span>
 <span class="sd">        group_cols: columns identifying each row's context (default:</span>
-<span class="sd">            ``["zone"]`` if present, else none — i.e. pooled).</span>
+<span class="sd">            ``["zone"]`` if present, else none- i.e. pooled).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Long-format DataFrame: ``group_cols + ["app", "product", "score"]``.</span>
