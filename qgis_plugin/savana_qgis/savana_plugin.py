@@ -9,6 +9,7 @@ Docks are created on first use and reused (as in the GeoAI and OpenGeoAgent plug
 
 from __future__ import annotations
 
+import contextlib
 import importlib
 import os
 
@@ -77,18 +78,14 @@ class SavanaPlugin:
 
     def unload(self):
         for dock in self._docks.values():
-            try:
+            with contextlib.suppress(Exception):  # QGIS may already have deleted it
                 self.iface.removeDockWidget(dock)
                 dock.deleteLater()
-            except Exception:  # noqa: BLE001
-                pass
         self._docks.clear()
         for action in self.actions:
-            try:
+            with contextlib.suppress(Exception):
                 self.toolbar.removeAction(action)
                 self.menu.removeAction(action)
-            except Exception:  # noqa: BLE001
-                pass
         self.actions.clear()
         if self.toolbar is not None:
             self.toolbar.deleteLater()

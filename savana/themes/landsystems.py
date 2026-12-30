@@ -15,8 +15,9 @@ THEME = Theme(
     description=("Six savanna land systems mapped at 10 m from Google satellite embeddings and Sentinel-2 "
                  "phenology, trained on automatic (weak) labels, for several epochs; then class areas, change, "
                  "transitions and a rainfall-use-efficiency test of whether change is structural."),
-    reference=("Paper 1 — Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve "
-               "Land System Classification and Change Detection in Savanna Protected Areas. In revision."),
+    reference=("Paper 1 — Lartey, D., Aplin, P. & Amoako, E. Monitoring land systems in savanna protected areas with "
+               "plant phenology, satellite embeddings and automatically derived training labels from open datasets. "
+               "In revision."),
     steps=[
         study_area_step("landsystems"),
         Step(

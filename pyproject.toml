@@ -8,9 +8,12 @@ keywords = ["savanna", "remote-sensing", "earth-engine", "land-systems", "land-c
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
-  {name = "Desmond Lartey", email = "larteydesmond3@gmail.com"},
+  {name = "Desmond Lartey"},
   {name = "Paul Aplin"},
   {name = "Esther Amoako"},
+]
+maintainers = [
+  {name = "Desmond Lartey", email = "larteydesmond3@gmail.com"},
 ]
 classifiers = [
     "Intended Audience :: Science/Research",

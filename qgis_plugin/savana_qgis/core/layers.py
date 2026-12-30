@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 from urllib.parse import quote
 
@@ -34,7 +35,8 @@ def add_table(path: str, name: str = "", subgroup: str = "") -> bool:
         return False
     url = QUrl.fromLocalFile(os.path.abspath(path))
     url.setQuery("delimiter=,&detectTypes=yes&geomType=none")
-    layer = QgsVectorLayer(bytes(url.toEncoded()).decode(), name or os.path.splitext(os.path.basename(path))[0], "delimitedtext")
+    name = name or os.path.splitext(os.path.basename(path))[0]
+    layer = QgsVectorLayer(bytes(url.toEncoded()).decode(), name, "delimitedtext")
     if not layer.isValid():
         return False
     QgsProject.instance().addMapLayer(layer, False)
@@ -49,10 +51,8 @@ def add_vector(path: str, name: str, subgroup: str = "", colour_field: str = "ye
     layer = QgsVectorLayer(path, name, "ogr")
     if not layer.isValid():
         return False
-    try:
+    with contextlib.suppress(Exception):  # styling is a nicety
         _colour_by(layer, colour_field)
-    except Exception:  # styling is a nicety
-        pass
     QgsProject.instance().addMapLayer(layer, False)
     _group(subgroup).insertLayer(0, layer)
     return True

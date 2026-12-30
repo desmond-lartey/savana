@@ -18,8 +18,8 @@ THEME = Theme(
                  "43 segment features classify each season (April–March) into the six land systems. "
                  "Intensity Analysis then tests where change is fast, active or targeted, and whether map "
                  "errors could explain it. A 16-day run and independent evidence check the result."),
-    reference=("Paper 2 — Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna "
-               "protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision."),
+    reference=("Paper 2 — Lartey, D., Aplin, P. & Amoako, E. Map errors and land change using quantitative methods "
+               "and independent data verification in savanna protected areas. In revision."),
     steps=[
         study_area_step("landchange"),
         Step(

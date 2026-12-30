@@ -10,12 +10,12 @@
   <a href="https://www.youtube.com/@desmondlartey31"><img src="https://img.shields.io/badge/YouTube-Tutorials-red" alt="YouTube"></a>
 </p>
 
-**Savanna land systems, their change, and what they mean for conservation-
+**Savanna land systems, their change, and what they mean for conservation —
 as reproducible steps anyone can run on their own study area.**
 
 savana turns the methods of a PhD project on savanna protected areas into
 software that runs in **QGIS** (plugin *Savana*), in **Jupyter/Python** and
-through an **AI assistant** built on [GeoAgent](https://github.com/opengeos/GeoAgent).
+through an **AI assistant**.
 Work is organised in *themes*; each theme is a numbered list of steps that
 follows one paper, with the paper's settings as defaults.
 
@@ -30,7 +30,7 @@ follows one paper, with the paper's settings as defaults.
 
 ```bash
 pip install savana               # Earth Engine workflows
-pip install "savana[agent]"      # + AI assistant (GeoAgent, Python ≥ 3.11)
+pip install "savana[agent]"      # + AI assistant (Python ≥ 3.11)
 pip install "savana[all]"        # + notebook maps and rainfall assessment
 savana auth --authenticate --project <your-ee-project>
 ```
@@ -52,7 +52,7 @@ res = savana.run_step("landchange.ccdc", s)      # starts Earth Engine export ta
 print(res.message, res.tasks)
 ```
 
-With the assistant (any GeoAgent provider; keys from the environment):
+With the assistant (Anthropic, OpenAI or Gemini; keys from the environment):
 
 ```python
 import leafmap
@@ -76,10 +76,14 @@ corroborated change from its result tables (data not distributed; set
 
 ## Cite
 
-- **Paper 1**- Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
-- **Paper 2**- Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.
+- **Paper 1** — Lartey, D., Aplin, P. & Amoako, E. Monitoring land systems in savanna protected areas with plant phenology, satellite embeddings and automatically derived training labels from open datasets. In revision.
+- **Paper 2** — Lartey, D., Aplin, P. & Amoako, E. Map errors and land change using quantitative methods and independent data verification in savanna protected areas. In revision.
 
 Contact: Desmond Lartey (larteydesmond3@gmail.com)
+
+## Acknowledgements
+
+The AI assistant uses the open-source [GeoAgent](https://github.com/opengeos/GeoAgent) framework.
 
 ## License
 

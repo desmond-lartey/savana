@@ -8,9 +8,12 @@ command line of savana. The command prints progress lines and ends with
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
-import subprocess
+
+# subprocess only runs savana in this plugin's own Python environment (fixed argv, no shell).
+import subprocess  # nosec B404
 from typing import Optional
 
 from qgis.PyQt.QtCore import QObject, QThread, pyqtSignal
@@ -35,10 +38,8 @@ class SavanaWorker(QObject):
     def cancel(self) -> None:
         self._cancelled = True
         if self._proc and self._proc.poll() is None:
-            try:
+            with contextlib.suppress(OSError):
                 self._proc.kill()
-            except Exception:  # noqa: BLE001
-                pass
 
     def run(self) -> None:
         kw: dict = {}
@@ -48,9 +49,9 @@ class SavanaWorker(QObject):
             kw["startupinfo"] = si
             kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         try:
-            self._proc = subprocess.Popen(self._cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                          stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                                          errors="replace", bufsize=1, env=self._env, cwd=self._cwd, **kw)
+            self._proc = subprocess.Popen(  # nosec B603
+                self._cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                encoding="utf-8", errors="replace", bufsize=1, env=self._env, cwd=self._cwd, **kw)
         except OSError as exc:
             self.finished.emit(False, f"Could not start the savana environment: {exc}")
             return

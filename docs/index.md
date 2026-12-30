@@ -2,18 +2,18 @@
 
 <p align="center"><img src="assets/logo.png" alt="savana logo" width="160"></p>
 
-**Savanna land systems, their change, and what they mean for conservation-
+**Savanna land systems, their change, and what they mean for conservation —
 as reproducible steps anyone can run on their own study area.**
 
 savana turns the methods of a PhD project on savanna protected areas into
 software. The same steps run in three places:
 
-- **QGIS**- the *Savana* plugin: a Workflow panel with numbered steps per
+- **QGIS** — the *Savana* plugin: a Workflow panel with numbered steps per
   theme, the method of each step, its paper defaults, and the results added
   to the map; plus an **AI assistant** built on GeoAgent.
-- **Jupyter / Python**- `savana.run_step(...)` with a study `Session`, or the
+- **Jupyter / Python** — `savana.run_step(...)` with a study `Session`, or the
   assistant bound to a leafmap map.
-- **Teaching**- the steps follow the papers one to one, so a workshop can
+- **Teaching** — the steps follow the papers one to one, so a workshop can
   walk through a paper by pressing the buttons in order.
 
 ## Themes
@@ -31,7 +31,7 @@ with its method and defaults.
 
 ## Papers
 
-- **Paper 1**- Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
-- **Paper 2**- Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.
+- **Paper 1** — Lartey, D., Aplin, P. & Amoako, E. Monitoring land systems in savanna protected areas with plant phenology, satellite embeddings and automatically derived training labels from open datasets. In revision.
+- **Paper 2** — Lartey, D., Aplin, P. & Amoako, E. Map errors and land change using quantitative methods and independent data verification in savanna protected areas. In revision.
 
 Authors of the software: Desmond Lartey, Paul Aplin, Esther Amoako. Contact: larteydesmond3@gmail.com

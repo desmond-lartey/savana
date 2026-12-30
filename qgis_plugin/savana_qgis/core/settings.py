@@ -11,6 +11,7 @@ study folder):
 
 from __future__ import annotations
 
+import contextlib
 import os
 
 PREFIX = "Savana/"
@@ -56,12 +57,11 @@ def api_key(provider: str) -> tuple[str, str]:
         return os.environ[env], "environment"
     if provider == "gemini" and os.environ.get("GOOGLE_API_KEY"):
         return os.environ["GOOGLE_API_KEY"], "environment"
-    try:
+    v = ""
+    with contextlib.suppress(Exception):  # outside QGIS there are no settings
         v = _qs().value(f"OpenGeoAgent/{ogakey}", "")
-        if v:
-            return str(v), "OpenGeoAgent settings"
-    except Exception:
-        pass
+    if v:
+        return str(v), "OpenGeoAgent settings"
     v = get(f"{provider}_api_key", "")
     if v:
         return v, "Savana settings"

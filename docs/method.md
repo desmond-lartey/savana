@@ -77,5 +77,5 @@ study data are not distributed with the package (see `tests/paper/`).
 - Aldwaik, S. Z. & Pontius, R. G. (2013). Map errors that could account for deviations from a uniform intensity of land change. *IJGIS*, 27, 1717–1739.
 - Olofsson, P. et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment*, 148, 42–57.
 - Zhu, Z. & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment*, 144, 152–171.
-- Paper 1: Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
-- Paper 2: Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.
+- Paper 1: Lartey, D., Aplin, P. & Amoako, E. Monitoring land systems in savanna protected areas with plant phenology, satellite embeddings and automatically derived training labels from open datasets. In revision.
+- Paper 2: Lartey, D., Aplin, P. & Amoako, E. Map errors and land change using quantitative methods and independent data verification in savanna protected areas. In revision.

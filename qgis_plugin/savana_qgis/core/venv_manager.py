@@ -24,7 +24,9 @@ unit-tested without QGIS present.
 from __future__ import annotations
 
 import os
-import subprocess
+
+# subprocess only runs this plugin's own Python environment with fixed argument lists (no shell).
+import subprocess  # nosec B404
 import sys
 from typing import Callable, List, Optional, Tuple
 
@@ -247,7 +249,7 @@ def create_venv(
     # We create the bare venv here and bootstrap pip separately (see
     # bootstrap_pip), which handles both normal and QGIS Pythons.
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [system_python, "-m", "venv", "--without-pip", venv_dir],
             capture_output=True,
             text=True,
@@ -274,7 +276,7 @@ def _venv_has_pip(venv_dir: Optional[str] = None) -> bool:
     """True if pip is importable inside the venv."""
     python = get_venv_python_path(venv_dir)
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [python, "-m", "pip", "--version"],
             capture_output=True,
             text=True,
@@ -307,7 +309,7 @@ def bootstrap_pip(
 
     log("Bootstrapping pip: trying ensurepip ...")
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [python, "-m", "ensurepip", "--upgrade", "--default-pip"],
             capture_output=True,
             text=True,
@@ -332,7 +334,7 @@ def bootstrap_pip(
         "runpy.run_path(path, run_name='__main__')\n"
     )
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [python, "-c", bootstrap_code],
             capture_output=True,
             text=True,
@@ -361,7 +363,7 @@ def _run_pip(
     cmd = [python, "-m", "pip"] + args
 
     try:
-        process = subprocess.Popen(
+        process = subprocess.Popen(  # nosec B603
             cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -374,7 +376,8 @@ def _run_pip(
 
     output_lines: List[str] = []
     try:
-        assert process.stdout is not None
+        if process.stdout is None:
+            return False, "pip produced no output stream"
         for line in process.stdout:
             line = line.rstrip()
             if line:
@@ -433,7 +436,7 @@ def verify_venv(
         "print(os.path.dirname(os.path.dirname(savana.__file__)))"
     )
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [python, "-c", code],
             capture_output=True,
             text=True,
@@ -492,8 +495,9 @@ def create_venv_and_install(
 def _savana_version(venv_dir: Optional[str] = None) -> Tuple[Optional[str], str]:
     """Run the venv's Python and return (savana version or None, error text)."""
     try:
-        r = subprocess.run([get_venv_python_path(venv_dir), "-c", "import savana; print(savana.__version__)"],
-                           capture_output=True, text=True, timeout=90, **_subprocess_kwargs())
+        cmd = [get_venv_python_path(venv_dir), "-c", "import savana; print(savana.__version__)"]
+        r = subprocess.run(  # nosec B603
+            cmd, capture_output=True, text=True, timeout=90, **_subprocess_kwargs())
     except (OSError, subprocess.TimeoutExpired) as exc:
         return None, str(exc)
     if r.returncode != 0:
@@ -511,6 +515,7 @@ def get_venv_status() -> Tuple[bool, str]:
             return False, ("The environment was made with a QGIS version that is no longer installed. "
                            "Click 'Install / Repair environment' to rebuild it.")
         return False, "savana is not installed in the environment. Click 'Install / Repair environment'."
+
     def _v(text):
         return tuple(int(x) for x in text.split(".")[:3] if x.isdigit())
 

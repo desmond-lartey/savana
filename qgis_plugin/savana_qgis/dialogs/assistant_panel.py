@@ -48,7 +48,7 @@ class AssistantDockWidget(QDockWidget):
         self._history: list[dict] = []
         self._thread = self._worker = None
 
-        sc = PanelScaffold("Savana AI assistant (GeoAgent)",
+        sc = PanelScaffold("Savana AI assistant",
                            "Ask about the methods, your study's results, or let it run a step for you.")
         sc.add_tab(self._build_chat(), "Chat")
         sc.add_tab(self._build_settings(), "Model")
@@ -99,7 +99,7 @@ class AssistantDockWidget(QDockWidget):
         row = QHBoxLayout()
         row.addWidget(QLabel("Model:"))
         self.model = QLineEdit(settings.get("model", ""))
-        self.model.setPlaceholderText("empty = GeoAgent's default for the provider")
+        self.model.setPlaceholderText("empty = the default model of the provider")
         row.addWidget(self.model, 1)
         v.addLayout(row)
         row = QHBoxLayout()
