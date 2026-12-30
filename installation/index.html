@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A geospatial intelligence ecosystem -- adaptive land-system classification and precipitation product assessment for savanna landscapes">
+        <meta name="description" content="Savanna land systems, their change and conservation planning, step by step as in the published methods">
       
       
-        <meta name="author" content="Desmond Lartey">
+        <meta name="author" content="Desmond Lartey, Paul Aplin, Esther Amoako">
       
       
       
@@ -352,10 +352,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#using-pip" class="md-nav__link">
+  <a href="#qgis-plugin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using pip
+        QGIS plugin
       
     </span>
   </a>
@@ -363,10 +363,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
+  <a href="#python" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements
+        Python
       
     </span>
   </a>
@@ -374,32 +374,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verifying-the-install" class="md-nav__link">
+  <a href="#api-keys-for-the-assistant" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verifying the install
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#earth-engine-authentication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Earth Engine authentication
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#precipitation-data-sources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Precipitation data sources
+        API keys for the assistant
       
     </span>
   </a>
@@ -428,7 +406,34 @@
   <span class="md-ellipsis">
     
   
-    Quick Start
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qgis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QGIS plugin
   
 
     
@@ -455,7 +460,7 @@
   <span class="md-ellipsis">
     
   
-    Method Overview
+    Methods guide
   
 
     
@@ -475,14 +480,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../api_classification/" class="md-nav__link">
+      <a href="../addons/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Classification API Reference
+    Add-ons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
   
 
     
@@ -509,7 +541,7 @@
   <span class="md-ellipsis">
     
   
-    Rainfall API Reference
+    Rainfall API
   
 
     
@@ -603,10 +635,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#using-pip" class="md-nav__link">
+  <a href="#qgis-plugin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using pip
+        QGIS plugin
       
     </span>
   </a>
@@ -614,10 +646,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
+  <a href="#python" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements
+        Python
       
     </span>
   </a>
@@ -625,32 +657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verifying-the-install" class="md-nav__link">
+  <a href="#api-keys-for-the-assistant" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verifying the install
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#earth-engine-authentication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Earth Engine authentication
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#precipitation-data-sources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Precipitation data sources
+        API keys for the assistant
       
     </span>
   </a>
@@ -678,73 +688,34 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<h2 id="using-pip">Using pip<a class="headerlink" href="#using-pip" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>savana
+<h2 id="qgis-plugin">QGIS plugin<a class="headerlink" href="#qgis-plugin" title="Permanent link">&para;</a></h2>
+<ol>
+<li>QGIS → <em>Plugins → Manage and Install Plugins</em> → search <strong>Savana</strong> → Install
+   (while the plugin is experimental, tick <em>Show also experimental plugins</em> in Settings).</li>
+<li>Open <em>Savana → Setup</em> and click <strong>Install / Repair environment</strong>. savana and
+   its dependencies are installed into a separate Python environment in
+   <code>~/.qgis_savana</code> (QGIS's own Python is not changed). This takes a few minutes once.</li>
+<li>Enter your <strong>Earth Engine project</strong>, click <em>Save</em>, then <em>Sign in (browser)</em>
+   once, then <em>Test connection</em>.</li>
+<li>Choose a <strong>study folder</strong>.</li>
+</ol>
+<p>You need a Google Earth Engine account with a registered Cloud project
+(<a href="https://code.earthengine.google.com/register">https://code.earthengine.google.com/register</a>).</p>
+<h2 id="python">Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>savana<span class="w">                 </span><span class="c1"># core (Earth Engine workflows)</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[agent]"</span><span class="w">        </span><span class="c1"># + AI assistant (GeoAgent; Python ≥ 3.11)</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[notebook]"</span><span class="w">     </span><span class="c1"># + leafmap/geemap for maps in Jupyter</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[rainfall]"</span><span class="w">     </span><span class="c1"># + rainfall product assessment</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[all]"</span>
 </code></pre></div>
-<p>Extras, installable individually or combined:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># land-system classification with local vector file (shapefile/GeoPackage) AOI support:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[vector]"</span>
-
-<span class="c1"># precipitation product assessment (xarray, netCDF4, requests, openpyxl,</span>
-<span class="c1"># matplotlib, geopandas, shapely):</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[rainfall]"</span>
-
-<span class="c1"># the AI agent -- works with either module:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[agents]"</span>
-
-<span class="c1"># everything:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[vector,rainfall,agents]"</span>
+<p>Sign in to Earth Engine once per computer:</p>
+<div class="highlight"><pre><span></span><code>savana<span class="w"> </span>auth<span class="w"> </span>--authenticate<span class="w"> </span>--project<span class="w"> </span>my-ee-project
 </code></pre></div>
-<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Python &gt;= 3.10</li>
-<li>A Google Earth Engine account with a registered Cloud project
-  (<a href="https://code.earthengine.google.com/register">register here</a>),
-  required by both the classification and precipitation-assessment modules</li>
-</ul>
-<h2 id="verifying-the-install">Verifying the install<a class="headerlink" href="#verifying-the-install" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">savana</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">savana</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">savana.rainfall</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rf</span>   <span class="c1"># only if you installed the [rainfall] extra</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">rf</span><span class="p">)</span>
-</code></pre></div>
-<h2 id="earth-engine-authentication">Earth Engine authentication<a class="headerlink" href="#earth-engine-authentication" title="Permanent link">&para;</a></h2>
-<p>The first time you run anything that touches Earth Engine, you'll be prompted
-to authenticate:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">savana</span>
-<span class="n">savana</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
-</code></pre></div>
-<p>If you've already run <code>earthengine authenticate</code> from the command line, or
-have a valid Earth Engine session in your environment, <code>savana.initialize()</code>
-(or simply calling <code>savana.classify_landscape(...)</code> directly) will pick that
-up automatically.</p>
-<p>For <code>savana.rainfall</code>, Earth Engine initialization is handled the same way
-but lazily, it only fires right before a call that actually needs it
-(<code>.ingest()</code>, <code>.extract()</code>, <code>.preview_stations()</code>, <code>.preview_map()</code>, or
-<code>get_observations(source="ee_asset")</code>), so a purely offline run (e.g.
-<code>obs_source="csv"</code> or <code>"demo"</code>) never prompts for Earth Engine auth at all.
-Pass your project explicitly wherever you construct a <code>RainfallAssessment</code>
-or call <code>validate_against_gpcc()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">savana.rainfall</span><span class="w"> </span><span class="kn">import</span> <span class="n">RainfallAssessment</span>
-
-<span class="n">ra</span> <span class="o">=</span> <span class="n">RainfallAssessment</span><span class="p">(</span><span class="n">ee_project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
-</code></pre></div>
-<h2 id="precipitation-data-sources">Precipitation data sources<a class="headerlink" href="#precipitation-data-sources" title="Permanent link">&para;</a></h2>
-<p><code>savana.rainfall</code> needs two kinds of data, both handled for you, neither
-requiring you to manage local raster files:</p>
-<ul>
-<li><strong>Gridded precipitation products</strong> (CHIRPS, ERA5-Land, GPM IMERG, MERRA-2,
-  PERSIANN-CDR, TerraClimate by default): pulled directly from their public
-  Earth Engine collections, nothing to download.</li>
-<li><strong>GPCC gauge observations</strong> (the validation reference): either the public
-  GPCC Full Data Daily archive, downloaded and point-extracted automatically
-  (<code>obs_source="download"</code>, works for any station location), or a
-  pre-extracted Earth Engine table asset if you have one
-  (<code>obs_source="ee_asset"</code>, faster but limited to whichever stations are in
-  that asset). Both stay point data, nothing here is rasterized or
-  interpolated into a gridded GPCC surface.</li>
-</ul>
+<h2 id="api-keys-for-the-assistant">API keys for the assistant<a class="headerlink" href="#api-keys-for-the-assistant" title="Permanent link">&para;</a></h2>
+<p>The assistant reads keys from the environment, as GeoAgent does:
+<code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code> or <code>GEMINI_API_KEY</code>. In QGIS it also
+finds keys saved by the OpenGeoAgent plugin. Never put keys in notebooks or
+in the study folder.</p>
 
 
 
@@ -780,7 +751,7 @@ requiring you to manage local raster files:</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Desmond Lartey
+      Copyright &copy; 2026 Desmond Lartey, Paul Aplin, Esther Amoako
     </div>
   
   

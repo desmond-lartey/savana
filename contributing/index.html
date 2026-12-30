@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A geospatial intelligence ecosystem -- adaptive land-system classification and precipitation product assessment for savanna landscapes">
+        <meta name="description" content="Savanna land systems, their change and conservation planning, step by step as in the published methods">
       
       
-        <meta name="author" content="Desmond Lartey">
+        <meta name="author" content="Desmond Lartey, Paul Aplin, Esther Amoako">
       
       
       
@@ -326,7 +326,34 @@
   <span class="md-ellipsis">
     
   
-    Quick Start
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qgis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QGIS plugin
   
 
     
@@ -353,7 +380,7 @@
   <span class="md-ellipsis">
     
   
-    Method Overview
+    Methods guide
   
 
     
@@ -373,14 +400,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../api_classification/" class="md-nav__link">
+      <a href="../addons/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Classification API Reference
+    Add-ons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
   
 
     
@@ -407,7 +461,7 @@
   <span class="md-ellipsis">
     
   
-    Rainfall API Reference
+    Rainfall API
   
 
     
@@ -498,10 +552,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#development-setup" class="md-nav__link">
+  <a href="#development" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Development setup
+        Development
       
     </span>
   </a>
@@ -509,10 +563,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pull-requests" class="md-nav__link">
+  <a href="#where-things-go" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pull requests
+        Where things go
       
     </span>
   </a>
@@ -592,10 +646,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#development-setup" class="md-nav__link">
+  <a href="#development" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Development setup
+        Development
       
     </span>
   </a>
@@ -603,10 +657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pull-requests" class="md-nav__link">
+  <a href="#where-things-go" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pull requests
+        Where things go
       
     </span>
   </a>
@@ -634,48 +688,34 @@
 
 
 <h1 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h1>
-<p>Contributions are welcome! <code>savana</code> is designed as an umbrella for
-independently-usable geospatial modules, new sensors, feature stacks,
-classification schemes, validation workflows, and utilities should be
-addable as their own module without breaking any existing module's API.
-<code>savana.rainfall</code> (precipitation product assessment) is the second such
-module, added alongside the original land-system classification pipeline
-following exactly this pattern, a useful reference if you're adding a
-third.</p>
+<p>Issues and pull requests are welcome at
+<a href="https://github.com/desmond-lartey/savana">github.com/desmond-lartey/savana</a>.</p>
 <h2 id="reporting-bugs">Reporting bugs<a class="headerlink" href="#reporting-bugs" title="Permanent link">&para;</a></h2>
-<p>Please open an issue at
-<a href="https://github.com/desmond-lartey/savana/issues">github.com/desmond-lartey/savana/issues</a>
-with:</p>
-<ul>
-<li>Your OS and Python version</li>
-<li>The <code>savana</code> version (<code>savana.__version__</code>)</li>
-<li>Which module (classification or rainfall)</li>
-<li>Steps to reproduce, for classification, the AOI type you used; for
-  rainfall, the station input and product(s) involved</li>
-</ul>
-<h2 id="development-setup">Development setup<a class="headerlink" href="#development-setup" title="Permanent link">&para;</a></h2>
+<p>Please give your OS, Python and savana version (<code>savana version</code>), the step ID
+(e.g. <code>landchange.ccdc</code>), the parameters, and the full error (QGIS: Workflow →
+Log tab). Do not attach private study data or keys.</p>
+<h2 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/desmond-lartey/savana.git
 <span class="nb">cd</span><span class="w"> </span>savana
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs,vector,rainfall]"</span>
-pytest<span class="w"> </span>tests/
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,agent,rainfall]"</span>
+pytest<span class="w">                         </span><span class="c1"># core tests, no Earth Engine needed</span>
+<span class="nv">SAVANA_PAPER_DATA</span><span class="o">=</span>/path/to/paper/tables<span class="w"> </span>pytest<span class="w"> </span>tests/paper<span class="w">   </span><span class="c1"># reproduce Paper 2 numbers</span>
+ruff<span class="w"> </span>check<span class="w"> </span>savana<span class="w"> </span>qgis_plugin
 </code></pre></div>
-<h2 id="pull-requests">Pull requests<a class="headerlink" href="#pull-requests" title="Permanent link">&para;</a></h2>
+<p>QGIS plugin: link or copy <code>qgis_plugin/savana_qgis</code> into your QGIS plugins folder;
+the Setup panel detects the repository and installs it in editable mode.
+<code>python scripts/package_plugin.py</code> builds the zip for plugins.qgis.org.</p>
+<h2 id="where-things-go">Where things go<a class="headerlink" href="#where-things-go" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Keep new functionality in its own module where possible, mirroring the
-  existing <code>composites</code> / <code>indices</code> / <code>masks</code> / <code>classifiers</code> split for
-  classification-side work, or the <code>stations</code> / <code>zones</code> / <code>ingestion</code> /
-  <code>extraction</code> / <code>validation</code> split for rainfall-side work</li>
-<li>If you're adding an entirely new module (not extending classification or
-  rainfall), give it its own subpackage under <code>savana/</code> (see
-  <code>savana/rainfall/</code> for the shape: its own <code>__init__.py</code> with the same
-  PEP 562 lazy-loading pattern, its own <code>config.py</code> of overridable defaults,
-  its own optional-dependency extra in <code>pyproject.toml</code>)</li>
-<li>Add or update tests in <code>tests/</code></li>
-<li>Update the docs (<code>docs/</code>) if you add public API surface, everything in
-  <code>savana.__init__._LAZY_SYMBOL_MAP</code> (classification) or
-  <code>savana.rainfall.__init__._LAZY_SYMBOL_MAP</code> (rainfall) should have a
-  corresponding docstring picked up in the relevant
-  <a href="../api_classification/">Classification API Reference</a> / <a href="../api_rainfall/">Rainfall API Reference</a> page</li>
+<li>A new <strong>step</strong> of an existing method: a function in that theme's <code>steps.py</code>
+  and a <code>Step</code> in <code>savana/themes/&lt;theme&gt;.py</code> (number, plain summary, method,
+  paper defaults).</li>
+<li>A new <strong>line of work</strong> (wildfire, climate, management planning): an add-on
+  package with its own theme (see <a href="../addons/">Add-ons</a>), or a new built-in theme
+  once its paper is published.</li>
+<li>Earth Engine code lives in plain functions that return <code>ee</code> objects; steps
+  only orchestrate exports and results, so the same code serves notebooks,
+  QGIS and the assistant.</li>
 </ul>
 
 
@@ -712,7 +752,7 @@ pytest<span class="w"> </span>tests/
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Desmond Lartey
+      Copyright &copy; 2026 Desmond Lartey, Paul Aplin, Esther Amoako
     </div>
   
   
