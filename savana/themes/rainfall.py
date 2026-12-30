@@ -1,4 +1,4 @@
-"""Theme 3 — choosing a rainfall product for the study region."""
+"""Theme 3- choosing a rainfall product for the study region."""
 
 from __future__ import annotations
 

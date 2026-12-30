@@ -57,7 +57,7 @@ def detect_local_source() -> str:
 
     When the plugin is run from a repo (copied or symlinked out of
     ``<repo>/qgis_plugin/savana_qgis``), the repo root is simply a few
-    levels up from this file — so there's no need to ask the developer
+    levels up from this file- so there's no need to ask the developer
     to type a path they've already implied by where the plugin lives.
 
     ``os.path.realpath`` matters here: QGIS imports the plugin through
@@ -66,7 +66,7 @@ def detect_local_source() -> str:
 
     Returns the repo root (a directory holding both ``pyproject.toml``
     and a ``savana/`` package dir), or "" when the plugin isn't running
-    from a source tree — which is the normal end-user case, where
+    from a source tree- which is the normal end-user case, where
     installs should come from PyPI.
     """
     here = os.path.dirname(os.path.realpath(__file__))
@@ -112,7 +112,7 @@ def set_local_source_path(path: str) -> None:
 def resolve_install_spec(spec: Optional[str] = None) -> Tuple[list, str]:
     """Work out what pip should actually install.
 
-    Returns ``(pip_args, description)`` — either a normal PyPI install
+    Returns ``(pip_args, description)``- either a normal PyPI install
     of ``savana[rainfall,agent]``, or an editable install of a local source
     tree when a developer path is configured.
     """

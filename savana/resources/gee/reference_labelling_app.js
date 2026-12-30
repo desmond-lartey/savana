@@ -1,6 +1,6 @@
 // ====================================================================
-// SCRIPT 3 — STUDENT REFERENCE-LABELLING APP (blind)
-// savana — reference labelling app (Paper 1, Script 3) | study: {{STUDY}}
+// SCRIPT 3- STUDENT REFERENCE-LABELLING APP (blind)
+// savana- reference labelling app (Paper 1, Script 3) | study: {{STUDY}}
 //
 // Each student opens this script in the Earth Engine Code Editor, presses
 // Run, picks their student number, and labels their assigned points.
@@ -122,7 +122,7 @@ var chartBox = ui.Panel();
 panel.add(showChart); panel.add(chartBox);
 
 panel.add(ui.Label('Save your work', S.head));
-var csvBox = ui.Textbox({placeholder: 'Your CSV appears here — copy it somewhere safe', style: {width: '420px'}});
+var csvBox = ui.Textbox({placeholder: 'Your CSV appears here- copy it somewhere safe', style: {width: '420px'}});
 panel.add(ui.Panel([
   ui.Button('Show CSV', function() { csvBox.setValue(toCSV()); }),
   ui.Button('Export my labels → Drive', exportDrive)

@@ -150,7 +150,7 @@ def catalogue() -> list[dict[str, Any]]:
 def describe(step_id: str) -> str:
     """Plain-language description of a step: what it does, how, and what it needs."""
     theme, s = get_step(step_id)
-    lines = [f"{theme.title} — step {s.number}: {s.title}", "", s.summary, "", f"Method: {s.method}"]
+    lines = [f"{theme.title}- step {s.number}: {s.title}", "", s.summary, "", f"Method: {s.method}"]
     if s.requires:
         lines.append("Needs the results of: " + ", ".join(s.requires))
     if s.outputs:

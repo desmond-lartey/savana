@@ -10,7 +10,7 @@
   <a href="https://www.youtube.com/@desmondlartey31"><img src="https://img.shields.io/badge/YouTube-Tutorials-red" alt="YouTube"></a>
 </p>
 
-**Savanna land systems, their change, and what they mean for conservation —
+**Savanna land systems, their change, and what they mean for conservation-
 as reproducible steps anyone can run on their own study area.**
 
 savana turns the methods of a PhD project on savanna protected areas into
@@ -76,8 +76,8 @@ corroborated change from its result tables (data not distributed; set
 
 ## Cite
 
-- **Paper 1** — Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
-- **Paper 2** — Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.
+- **Paper 1**- Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas. In revision.
+- **Paper 2**- Lartey, D., Aplin, P. & Amoako, E. Annual land-system change in a West African savanna protected area: HLS-CCDC mapping and Intensity Analysis, 2013–2025 (working title). In revision.
 
 Contact: Desmond Lartey (larteydesmond3@gmail.com)
 

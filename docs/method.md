@@ -16,7 +16,7 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
     study name, the asset folder (`projects/<project>/assets/<study>`) and the
     Google Drive folder. Exports use the UTM zone of the study area.
 
-## Theme 1 — Land systems (10 m) and their change (Paper 1)
+## Theme 1- Land systems (10 m) and their change (Paper 1)
 
 | Step | What it does | Method (defaults) |
 |---|---|---|
@@ -28,7 +28,7 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
 | 6 Blind labelling app | Earth Engine app for the interpreters | Labels from very-high-resolution imagery and Sentinel-2 of the point's year; the map class is never shown |
 | 7 Accuracy and areas | Overall/user's/producer's accuracy, error-adjusted areas, 95% CI | Olofsson et al. (2014); agreement on double-labelled points is reported |
 
-## Theme 2 — Annual change (30 m) and Intensity Analysis (Paper 2)
+## Theme 2- Annual change (30 m) and Intensity Analysis (Paper 2)
 
 | Step | What it does | Method (defaults) |
 |---|---|---|
@@ -49,7 +49,7 @@ finished (Workflow → *Earth Engine tasks*) before running the next one.
 (main run), `16` = at most one clear image per 16 days. Outputs of the second
 run end in `_thin16`.
 
-## Theme 3 — Rainfall products
+## Theme 3- Rainfall products
 
 One step validates CHIRPS, ERA5-Land, GPM IMERG, MERRA-2, PERSIANN-CDR and
 TerraClimate against gauges per ecological zone (bias, correlation, RMSE, KGE,

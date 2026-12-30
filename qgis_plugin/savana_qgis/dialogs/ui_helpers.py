@@ -77,7 +77,7 @@ class PanelScaffold:
 
         header_html = f"<b>{title}</b>"
         if link:
-            header_html += f' — <a href="{link}">{title}</a>'
+            header_html += f'- <a href="{link}">{title}</a>'
         header = QLabel(header_html)
         header.setOpenExternalLinks(True)
         header.setWordWrap(True)

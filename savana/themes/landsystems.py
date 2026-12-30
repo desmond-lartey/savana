@@ -1,4 +1,4 @@
-"""Theme 1 — land-system classification and change (Paper 1)."""
+"""Theme 1- land-system classification and change (Paper 1)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ THEME = Theme(
     description=("Six savanna land systems mapped at 10 m from Google satellite embeddings and Sentinel-2 "
                  "phenology, trained on automatic (weak) labels, for several epochs; then class areas, change, "
                  "transitions and a rainfall-use-efficiency test of whether change is structural."),
-    reference=("Paper 1 — Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve "
+    reference=("Paper 1- Lartey, D., Aplin, P. & Amoako, E. Satellite Embeddings and Phenological Indices improve "
                "Land System Classification and Change Detection in Savanna Protected Areas. In revision."),
     steps=[
         study_area_step("landsystems"),

@@ -14,7 +14,7 @@ about=Savana runs the savana Python package from QGIS. Work is organised in them
     2. Annual change (30 m): Harmonized Landsat Sentinel-2 + CCDC annual maps, Intensity Analysis with hypothetical errors, accuracy, a 16-day robustness run and corroboration with independent data.
     3. Rainfall products: validation of global precipitation products against gauges.
 
-    Methods: Paper 1 — Lartey, Aplin & Amoako, "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas" (in revision); Paper 2 — Lartey, Aplin & Amoako, annual HLS-CCDC land-system change and Intensity Analysis, 2013–2025 (in revision).
+    Methods: Paper 1- Lartey, Aplin & Amoako, "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas" (in revision); Paper 2- Lartey, Aplin & Amoako, annual HLS-CCDC land-system change and Intensity Analysis, 2013–2025 (in revision).
 
     Add-on packages can register further themes (e.g. wildfire, climate); they appear in the Workflow panel automatically.
 
