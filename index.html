@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -949,11 +949,11 @@ guess.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>savana
 <span class="c1"># land-system classification with local vector file (shapefile/GeoPackage) AOI support:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[vector]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[vector]"</span>
 <span class="c1"># precipitation product assessment:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[rainfall]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[rainfall]"</span>
 <span class="c1"># the AI agent (works with either module):</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[agents]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[agents]"</span>
 </code></pre></div>
 <p>Both modules need a Google Earth Engine account with a registered Cloud
 project (<a href="https://code.earthengine.google.com/register">register here</a>).</p>
@@ -961,9 +961,9 @@ project (<a href="https://code.earthengine.google.com/register">register here</a
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">savana</span>
 
 <span class="n">clf</span> <span class="o">=</span> <span class="n">savana</span><span class="o">.</span><span class="n">classify_landscape</span><span class="p">(</span>
-    <span class="n">aoi</span><span class="o">=</span><span class="s2">&quot;path/to/my_area.geojson&quot;</span><span class="p">,</span>   <span class="c1"># or an EE asset ID, ee.Geometry, or geopandas GeoDataFrame</span>
+    <span class="n">aoi</span><span class="o">=</span><span class="s2">"path/to/my_area.geojson"</span><span class="p">,</span>   <span class="c1"># or an EE asset ID, ee.Geometry, or geopandas GeoDataFrame</span>
     <span class="n">epochs</span><span class="o">=</span><span class="p">[</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">],</span>
-    <span class="n">park_name</span><span class="o">=</span><span class="s2">&quot;My Study Area&quot;</span><span class="p">,</span>
+    <span class="n">park_name</span><span class="o">=</span><span class="s2">"My Study Area"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">clf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>                  <span class="c1"># interactive map in Jupyter (geemap)</span>
@@ -972,14 +972,14 @@ project (<a href="https://code.earthengine.google.com/register">register here</a
 <span class="n">clf</span><span class="o">.</span><span class="n">show_change</span><span class="p">()</span>           <span class="c1"># conservative + RUE-validated change map</span>
 <span class="n">clf</span><span class="o">.</span><span class="n">summarize</span><span class="p">()</span>             <span class="c1"># plain-English report, grounded in real computed results</span>
 
-<span class="n">clf</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">drive_folder</span><span class="o">=</span><span class="s2">&quot;MyProject&quot;</span><span class="p">)</span>   <span class="c1"># push results to Google Drive</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">drive_folder</span><span class="o">=</span><span class="s2">"MyProject"</span><span class="p">)</span>   <span class="c1"># push results to Google Drive</span>
 </code></pre></div>
 <p>Using an Earth Engine parks database with multiple features, filtered by name
 (as in the original manuscript workflow):</p>
 <div class="highlight"><pre><span></span><code><span class="n">clf</span> <span class="o">=</span> <span class="n">savana</span><span class="o">.</span><span class="n">classify_landscape</span><span class="p">(</span>
-    <span class="n">aoi</span><span class="o">=</span><span class="s2">&quot;projects/ee-desmond/assets/NewParkMerged&quot;</span><span class="p">,</span>
-    <span class="n">name_filter</span><span class="o">=</span><span class="s2">&quot;Kogyae&quot;</span><span class="p">,</span>
-    <span class="n">park_name</span><span class="o">=</span><span class="s2">&quot;Kogyae&quot;</span><span class="p">,</span>
+    <span class="n">aoi</span><span class="o">=</span><span class="s2">"projects/ee-desmond/assets/NewParkMerged"</span><span class="p">,</span>
+    <span class="n">name_filter</span><span class="o">=</span><span class="s2">"Kogyae"</span><span class="p">,</span>
+    <span class="n">park_name</span><span class="o">=</span><span class="s2">"Kogyae"</span><span class="p">,</span>
     <span class="n">epochs</span><span class="o">=</span><span class="p">[</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">2019</span><span class="p">,</span> <span class="mi">2021</span><span class="p">,</span> <span class="mi">2024</span><span class="p">],</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -988,52 +988,52 @@ project (<a href="https://code.earthengine.google.com/register">register here</a
 
 <span class="c1"># Reproduces the published West Africa study exactly: 16 GPCC stations,</span>
 <span class="c1"># all 6 products, 2001-2020.</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">validate_against_gpcc</span><span class="p">(</span><span class="n">ee_project</span><span class="o">=</span><span class="s2">&quot;your-gcp-project-id&quot;</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">validate_against_gpcc</span><span class="p">(</span><span class="n">ee_project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summarize</span><span class="p">())</span>
-<span class="n">result</span><span class="o">.</span><span class="n">export_workbook</span><span class="p">(</span><span class="s2">&quot;decision_tool.xlsx&quot;</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">export_workbook</span><span class="p">(</span><span class="s2">"decision_tool.xlsx"</span><span class="p">)</span>
 </code></pre></div>
 <p>Your own stations, your own products, your own years, same call, different
 parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">validate_against_gpcc</span><span class="p">(</span>
     <span class="n">stations</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">12.4</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.1</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">)],</span>   <span class="c1"># or a single (lon, lat), a DataFrame,</span>
                                              <span class="c1"># or a .geojson/.csv file of stations</span>
-    <span class="n">products</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;CHIRPS&quot;</span><span class="p">,</span> <span class="s2">&quot;GPM_IMERG&quot;</span><span class="p">],</span>
+    <span class="n">products</span><span class="o">=</span><span class="p">[</span><span class="s2">"CHIRPS"</span><span class="p">,</span> <span class="s2">"GPM_IMERG"</span><span class="p">],</span>
     <span class="n">start_year</span><span class="o">=</span><span class="mi">2015</span><span class="p">,</span>
     <span class="n">end_year</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
-    <span class="n">ee_project</span><span class="o">=</span><span class="s2">&quot;your-gcp-project-id&quot;</span><span class="p">,</span>
+    <span class="n">ee_project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">validation_overall_df</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">&quot;which product is best for drought early warning?&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">answer</span><span class="p">(</span><span class="s2">"which product is best for drought early warning?"</span><span class="p">))</span>
 </code></pre></div>
 <p>Step-by-step control, with interactive previews before committing to a full
 validation run:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">savana.rainfall</span><span class="w"> </span><span class="kn">import</span> <span class="n">RainfallAssessment</span>
 
-<span class="n">ra</span> <span class="o">=</span> <span class="n">RainfallAssessment</span><span class="p">(</span><span class="n">stations</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">12.4</span><span class="p">),</span> <span class="n">ee_project</span><span class="o">=</span><span class="s2">&quot;your-gcp-project-id&quot;</span><span class="p">)</span>
+<span class="n">ra</span> <span class="o">=</span> <span class="n">RainfallAssessment</span><span class="p">(</span><span class="n">stations</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">12.4</span><span class="p">),</span> <span class="n">ee_project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
 <span class="n">ra</span><span class="o">.</span><span class="n">preview_stations</span><span class="p">()</span>                       <span class="c1"># is this actually where you think it is?</span>
-<span class="n">ra</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2020-12-31&quot;</span><span class="p">)</span>
-<span class="n">ra</span><span class="o">.</span><span class="n">preview_map</span><span class="p">(</span><span class="s2">&quot;CHIRPS&quot;</span><span class="p">,</span> <span class="n">show_gpcc</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># product raster + real GPCC points, same scale</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2020-01-01"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2020-12-31"</span><span class="p">)</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">preview_map</span><span class="p">(</span><span class="s2">"CHIRPS"</span><span class="p">,</span> <span class="n">show_gpcc</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># product raster + real GPCC points, same scale</span>
 
-<span class="n">ra</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">&quot;download&quot;</span><span class="p">)</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">get_observations</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"download"</span><span class="p">)</span>
 <span class="n">ra</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span><span class="o">.</span><span class="n">merge</span><span class="p">()</span>
 <span class="n">ra</span><span class="o">.</span><span class="n">compare_table</span><span class="p">()</span>                          <span class="c1"># GPCC vs every product, side by side</span>
 
 <span class="n">ra</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">()</span>
-<span class="n">ra</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="s2">&quot;recommendation_heatmap&quot;</span><span class="p">)</span>
+<span class="n">ra</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="s2">"recommendation_heatmap"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="ask-your-results-questions">Ask your results questions<a class="headerlink" href="#ask-your-results-questions" title="Permanent link">&para;</a></h2>
 <p>One agent class works with either module, pass a classifier, a rainfall
 assessment, or both at once.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">savana.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">SavanaGeoAgent</span>
 
-<span class="n">agent</span> <span class="o">=</span> <span class="n">SavanaGeoAgent</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span> <span class="n">model_id</span><span class="o">=</span><span class="s2">&quot;claude-sonnet-4-6&quot;</span><span class="p">)</span>
-<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">&quot;How much core woodland is there in 2024?&quot;</span><span class="p">)</span>
-<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">&quot;Show 2019 and 2024 on the map&quot;</span><span class="p">)</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">SavanaGeoAgent</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"anthropic"</span><span class="p">,</span> <span class="n">model_id</span><span class="o">=</span><span class="s2">"claude-sonnet-4-6"</span><span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">"How much core woodland is there in 2024?"</span><span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">"Show 2019 and 2024 on the map"</span><span class="p">)</span>
 <span class="n">agent</span><span class="o">.</span><span class="n">show_ui</span><span class="p">()</span>   <span class="c1"># live map + chat, inline in the notebook</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">SavanaGeoAgent</span><span class="p">(</span><span class="n">rainfall</span><span class="o">=</span><span class="n">ra</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;anthropic&quot;</span><span class="p">)</span>
-<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">&quot;Which product would you recommend for fire risk monitoring?&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">SavanaGeoAgent</span><span class="p">(</span><span class="n">rainfall</span><span class="o">=</span><span class="n">ra</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"anthropic"</span><span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="s2">"Which product would you recommend for fire risk monitoring?"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="core-classification-pipeline">Core classification pipeline<a class="headerlink" href="#core-classification-pipeline" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1170,10 +1170,10 @@ precipitation assessment are the first two. Planned additions include:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

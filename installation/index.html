@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -683,17 +683,17 @@
 </code></pre></div>
 <p>Extras, installable individually or combined:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># land-system classification with local vector file (shapefile/GeoPackage) AOI support:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[vector]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[vector]"</span>
 
 <span class="c1"># precipitation product assessment (xarray, netCDF4, requests, openpyxl,</span>
 <span class="c1"># matplotlib, geopandas, shapely):</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[rainfall]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[rainfall]"</span>
 
 <span class="c1"># the AI agent -- works with either module:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[agents]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[agents]"</span>
 
 <span class="c1"># everything:</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;savana[vector,rainfall,agents]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"savana[vector,rainfall,agents]"</span>
 </code></pre></div>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
@@ -713,7 +713,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot
 <p>The first time you run anything that touches Earth Engine, you'll be prompted
 to authenticate:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">savana</span>
-<span class="n">savana</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="s2">&quot;your-gcp-project-id&quot;</span><span class="p">)</span>
+<span class="n">savana</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
 </code></pre></div>
 <p>If you've already run <code>earthengine authenticate</code> from the command line, or
 have a valid Earth Engine session in your environment, <code>savana.initialize()</code>
@@ -728,7 +728,7 @@ Pass your project explicitly wherever you construct a <code>RainfallAssessment</
 or call <code>validate_against_gpcc()</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">savana.rainfall</span><span class="w"> </span><span class="kn">import</span> <span class="n">RainfallAssessment</span>
 
-<span class="n">ra</span> <span class="o">=</span> <span class="n">RainfallAssessment</span><span class="p">(</span><span class="n">ee_project</span><span class="o">=</span><span class="s2">&quot;your-gcp-project-id&quot;</span><span class="p">)</span>
+<span class="n">ra</span> <span class="o">=</span> <span class="n">RainfallAssessment</span><span class="p">(</span><span class="n">ee_project</span><span class="o">=</span><span class="s2">"your-gcp-project-id"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="precipitation-data-sources">Precipitation data sources<a class="headerlink" href="#precipitation-data-sources" title="Permanent link">&para;</a></h2>
 <p><code>savana.rainfall</code> needs two kinds of data, both handled for you, neither
@@ -804,10 +804,10 @@ requiring you to manage local raster files:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
