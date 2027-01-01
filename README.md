@@ -19,10 +19,11 @@ as reproducible steps anyone can run on their own study area.**
 
 ![](https://github.com/desmond-lartey/savana/blob/Fires/West-Africa-Climate-Zones.jpg?raw=true)
 
-savana is research software on intelligent methods for savanna landscapes. It runs
-in **QGIS** (plugin *Savana*), in **Jupyter/Python** and through an **AI assistant**.
-Work is organised in *themes*; each theme is a numbered list of steps with the
-method's settings as defaults. These themes are currently covered:
+savana turns the methods of a PhD project on savanna protected areas into
+software that runs in **QGIS** (plugin *Savana*), in **Jupyter/Python** and
+through an **AI assistant**.
+Work is organised in *themes*; each theme is a numbered list of steps that
+follows one paper, with the paper's settings as defaults.
 
 | Theme | Steps | Reference |
 |---|---|---|
@@ -108,7 +109,7 @@ We gratefully acknowledge the support of the following organizations:
 -   [Irish Research Council](https://research.ie/funding/goipg/): This research is supported by the Government of Ireland Postgraduate Scholarship through Grant No. GOIPG/2025/8306, awarded under the [Research Ireland Programme](https://www.researchireland.ie/funding/government-ireland-postgraduate/).
 -   [Department of Geography](https://www.mic.ul.ie/faculty-of-arts/department/geography?index=0): This work is also partially supported by the department of Geography, Mary Immaculate College.
 
-The AI assistant uses the open-source [GeoAgent](https://github.com/opengeos/GeoAgent) framework.
+
 
 ## License
 
