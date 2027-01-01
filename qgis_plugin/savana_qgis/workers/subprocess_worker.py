@@ -74,6 +74,7 @@ class SavanaWorker(QObject):
             tail = (tail + [line])[-30:]
             self.progress.emit(line)
         self._proc.wait()
+        self._proc.stdout.close()
         if self._cancelled:
             self.finished.emit(False, "Cancelled.")
         elif result is None:

@@ -390,6 +390,9 @@ def _run_pip(
     except subprocess.TimeoutExpired:
         process.kill()
         return False, "pip timed out."
+    finally:
+        if process.stdout is not None:
+            process.stdout.close()
 
     ok = process.returncode == 0
     return ok, "\n".join(output_lines[-40:])  # tail, for error context

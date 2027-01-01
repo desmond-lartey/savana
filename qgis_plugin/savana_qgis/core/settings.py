@@ -91,4 +91,7 @@ def worker_env(provider: str = "", key: str = "") -> dict:
     if provider and key:
         env[PROVIDERS[provider][1]] = key
     env["PYTHONIOENCODING"] = "utf-8"
+    # Figures are written to files: use matplotlib's file backend, never a window.
+    # (Inside QGIS, matplotlib would otherwise try Qt and fail to find its platform plugin.)
+    env["MPLBACKEND"] = "Agg"
     return env
