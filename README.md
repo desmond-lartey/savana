@@ -5,20 +5,24 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/savana/"><img src="https://img.shields.io/pypi/v/savana?color=blue" alt="PyPI"></a>
-  <a href="https://github.com/desmond-lartey/savana/blob/Fires/LICENSE"><img src="https://img.shields.io/github/license/desmond-lartey/savana" alt="License"></a>
-  <a href="https://www.youtube.com/@desmondlartey31"><img src="https://img.shields.io/badge/YouTube-Tutorials-red" alt="YouTube"></a>
+  <a href="https://pypi.org/project/savana/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/v/savana?color=blue" alt="PyPI"></a>
+  <a href="https://pypistats.org/packages/savana" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/dm/savana" alt="Downloads"></a>
+  <a href="https://github.com/desmond-lartey/savana/blob/Fires/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/license/desmond-lartey/savana" alt="License"></a>
+  <a href="https://github.com/desmond-lartey/savana/stargazers" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/desmond-lartey/savana?style=social" alt="Stars"></a>
+  <a href="https://github.com/desmond-lartey/savana/network/members" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/forks/desmond-lartey/savana?style=social" alt="Forks"></a>
+  <a href="https://www.youtube.com/@desmondlartey31" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/YouTube-Tutorials-red" alt="YouTube"></a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=desmond-lartey.savana" alt="Visitors">
 </p>
 
 **Savanna land systems, their change, and what they mean for conservation —
 as reproducible steps anyone can run on their own study area.**
 
-savana turns the methods of a PhD project on savanna protected areas into
-software that runs in **QGIS** (plugin *Savana*), in **Jupyter/Python** and
-through an **AI assistant**.
-Work is organised in *themes*; each theme is a numbered list of steps that
-follows one paper, with the paper's settings as defaults.
+![](https://github.com/desmond-lartey/savana/blob/Fires/West-Africa-Climate-Zones.jpg?raw=true)
+
+savana is research software on intelligent methods for savanna landscapes. It runs
+in **QGIS** (plugin *Savana*), in **Jupyter/Python** and through an **AI assistant**.
+Work is organised in *themes*; each theme is a numbered list of steps with the
+method's settings as defaults. These themes are currently covered:
 
 | Theme | Steps | Reference |
 |---|---|---|
@@ -75,6 +79,21 @@ accuracies, Intensity Analysis, hypothetical errors, 16-day agreement and
 corroborated change from its result tables (data not distributed; set
 `SAVANA_PAPER_DATA`).
 
+## Roadmap
+
+New themes are added as add-ons without breaking the existing steps. Planned:
+
+- Wildfire mapping and fire frequency
+- Climate assessment: a temperature product assessment following `savana.rainfall`, and climate risk indices
+  (drought, heat stress, compound hazards) from validated precipitation and temperature products
+- Management plans for biodiversity conservation built on the land-system and change results
+- Configurable class schemes for other savanna biomes
+- Alternative embedding backbones as drop-in options for classification
+- Local (non-Earth Engine) processing of pre-exported imagery
+
+See [Add-ons](https://desmond-lartey.github.io/savana/addons/) and
+[Contributing](https://desmond-lartey.github.io/savana/contributing/).
+
 ## Cite
 
 - **Paper 1** — Lartey, D., Aplin, P. & Amoako, E. Monitoring land systems in savanna protected areas with plant phenology, satellite embeddings and automatically derived training labels from open datasets. In revision.
@@ -82,10 +101,15 @@ corroborated change from its result tables (data not distributed; set
 
 Contact: Desmond Lartey (larteydesmond3@gmail.com)
 
-## Acknowledgements
+## Acknowledgments
+
+We gratefully acknowledge the support of the following organizations:
+
+-   [Irish Research Council](https://research.ie/funding/goipg/): This research is supported by the Government of Ireland Postgraduate Scholarship through Grant No. GOIPG/2025/8306, awarded under the [Research Ireland Programme](https://www.researchireland.ie/funding/government-ireland-postgraduate/).
+-   [Department of Geography](https://www.mic.ul.ie/faculty-of-arts/department/geography?index=0): This work is also partially supported by the department of Geography, Mary Immaculate College.
 
 The AI assistant uses the open-source [GeoAgent](https://github.com/opengeos/GeoAgent) framework.
 
 ## License
 
-MIT
+Savana is free and open source software, licensed under the MIT License.

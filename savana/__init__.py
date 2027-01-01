@@ -1,9 +1,9 @@
 """savana: savanna land systems, their change and conservation planning.
 
-savana turns the methods of a PhD project into steps that anyone can run on
-another savanna, from a notebook, from QGIS (plugin "Savana") or through an
-AI assistant built on GeoAgent. Work is organised in *themes*, each an
-ordered list of numbered *steps* that follow one paper:
+savana is research software on intelligent methods for savanna landscapes. Its
+steps run from a notebook, from QGIS (plugin "Savana") or through an AI
+assistant. Work is organised in *themes*, each an ordered list of numbered
+*steps*. These themes are currently covered:
 
 1. ``landsystems``: six land systems at 10 m from satellite embeddings,
    Sentinel-2 phenology and automatic labels; change and rainfall use

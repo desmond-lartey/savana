@@ -58,7 +58,10 @@ def _plugin_version() -> str:
 
 
 PLUGIN_VERSION = _plugin_version()
-SAVANA_INSTALL_SPEC = f"savana[{SAVANA_EXTRAS}]>={PLUGIN_VERSION}"
+# Oldest savana release this plugin works with. Raise it only when the plugin
+# needs something from a newer savana release (plugin-only changes keep it).
+SAVANA_MIN_VERSION = "0.2.2"
+SAVANA_INSTALL_SPEC = f"savana[{SAVANA_EXTRAS}]>={SAVANA_MIN_VERSION}"
 
 MARKER_FILE = os.path.join(VENV_DIR, "savana_installed.txt")
 
@@ -520,11 +523,11 @@ def get_venv_status() -> Tuple[bool, str]:
         return tuple(int(x) for x in text.split(".")[:3] if x.isdigit())
 
     try:
-        too_old = _v(version) < _v(PLUGIN_VERSION) and not get_local_source_path()
+        too_old = _v(version) < _v(SAVANA_MIN_VERSION) and not get_local_source_path()
     except ValueError:
         too_old = False
     if too_old:
-        return False, (f"savana {version} is older than this plugin ({PLUGIN_VERSION}). "
+        return False, (f"savana {version} is older than this plugin needs ({SAVANA_MIN_VERSION}). "
                        "Click 'Install / Repair environment' to update it.")
     return True, f"Savana environment is ready (savana {version})."
 

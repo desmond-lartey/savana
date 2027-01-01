@@ -23,6 +23,21 @@ PROVIDERS = {
     "gemini": ("Google Gemini", "GEMINI_API_KEY", "gemini_api_key"),
 }
 
+# Where to create a key, per provider.
+KEY_URLS = {
+    "anthropic": "https://platform.claude.com/settings/keys",
+    "openai": "https://platform.openai.com/api-keys",
+    "gemini": "https://aistudio.google.com/app/apikey",
+}
+
+# Model choices offered per provider. The first entry ("") uses the provider's
+# default model in GeoAgent; users can also type any other model ID.
+MODELS = {
+    "anthropic": ["", "claude-sonnet-5", "claude-opus-5-5", "claude-haiku-4-5-20251001", "claude-sonnet-4-6"],
+    "openai": ["", "gpt-5.5", "gpt-5", "gpt-4o-mini"],
+    "gemini": ["", "gemini-3.1-pro-preview", "gemini-2.5-pro", "gemini-2.5-flash"],
+}
+
 
 def _qs():
     from qgis.PyQt.QtCore import QSettings
