@@ -2,32 +2,32 @@
 name=Savana
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-description=Map savanna land systems and their change with Google Earth Engine, step by step, with an AI assistant.
-version=0.2.2
+description=Map savanna land systems and their change with Google Earth Engine, step by step as in the published methods, with an AI assistant (GeoAgent).
+version=0.2.1
 author=Desmond Lartey, Paul Aplin, Esther Amoako
 email=larteydesmond3@gmail.com
 
-about=Savana runs the savana Python package from QGIS. Work is organised in themes; each theme is a numbered list of steps that shows the method of each step and its default settings, and adds the results (Earth Engine map previews, point layers and tables) to the project.
+about=Savana runs the savana Python package from QGIS. Work is organised in themes; each theme is a numbered list of steps that follows one published method, shows that method and its default settings, and adds the results (Earth Engine map previews and tables) to the project.
 
     Themes in this version:
     1. Land systems (10 m): six savanna land systems from satellite embeddings, Sentinel-2 phenology and automatic labels; areas, change and rainfall use efficiency; accuracy sample, blind labelling app and accuracy estimates.
     2. Annual change (30 m): Harmonized Landsat Sentinel-2 + CCDC annual maps, Intensity Analysis with hypothetical errors, accuracy, a 16-day robustness run and corroboration with independent data.
     3. Rainfall products: validation of global precipitation products against gauges.
 
-    Methods: Paper 1 — Lartey, Aplin & Amoako, "Monitoring land systems in savanna protected areas with plant phenology, satellite embeddings and automatically derived training labels from open datasets" (in revision); Paper 2 — Lartey, Aplin & Amoako, "Map errors and land change using quantitative methods and independent data verification in savanna protected areas" (in revision).
+    Methods: Paper 1 — Lartey, Aplin & Amoako, "Satellite Embeddings and Phenological Indices improve Land System Classification and Change Detection in Savanna Protected Areas" (in revision); Paper 2 — Lartey, Aplin & Amoako, annual HLS-CCDC land-system change and Intensity Analysis, 2013–2025 (in revision).
 
     Add-on packages can register further themes (e.g. wildfire, climate); they appear in the Workflow panel automatically.
 
-    The AI assistant explains steps, runs them on request and reads your result tables; it needs an API key of Anthropic, OpenAI or Google Gemini.
+    The AI assistant is built on GeoAgent (OpenGeoAgent). It explains steps, runs them on request and reads your result tables; it needs an API key of Anthropic, OpenAI or Google Gemini.
 
-    Requirements: QGIS 3.34 or later (Python 3.10+), a Google Earth Engine account with a registered Cloud project, and internet access. On first use the Setup panel installs savana and its dependencies (earthengine-api, pandas …) into a separate Python environment in your home folder (~/.qgis_savana); QGIS's own Python is not changed.
+    Requirements: QGIS 3.34 or later (Python 3.10+), a Google Earth Engine account with a registered Cloud project, and internet access. On first use the Setup panel installs savana and its dependencies (earthengine-api, pandas, GeoAgent …) into a separate Python environment in your home folder (~/.qgis_savana); QGIS's own Python is not changed.
 
 tracker=https://github.com/desmond-lartey/savana/issues
 repository=https://github.com/desmond-lartey/savana
 homepage=https://desmond-lartey.github.io/savana
 
 hasProcessingProvider=no
-tags=earth engine, savanna, land systems, land cover, change detection, intensity analysis, ccdc, hls, accuracy assessment, conservation, protected areas, rainfall, ai
+tags=earth engine, savanna, land systems, land cover, change detection, intensity analysis, ccdc, hls, accuracy assessment, conservation, protected areas, rainfall, ai, geoagent
 category=Analysis
 icon=icons/icon.png
 
@@ -36,8 +36,6 @@ deprecated=False
 server=False
 
 changelog=
-    0.2.2
-        - Code clean-up for the plugin repository security scan
     0.2.1
         - Accuracy samples shown on the map; optional step for your own reference points
         - Accuracy step reads the sample automatically; labels from CSVs or Earth Engine assets
@@ -46,7 +44,7 @@ changelog=
     0.2.0
         - Rebuilt around themes and numbered steps that follow the published methods (land systems at 10 m; annual HLS-CCDC change and Intensity Analysis; rainfall products)
         - Workflow panel generated from the savana registry, so add-on themes appear automatically
-        - AI assistant panel
+        - AI assistant panel built on GeoAgent
         - Results added to QGIS as Earth Engine previews and tables
     0.1.0
         - First version

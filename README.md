@@ -8,6 +8,7 @@
   <a href="https://pypi.org/project/savana/"><img src="https://img.shields.io/pypi/v/savana?color=blue" alt="PyPI"></a>
   <a href="https://github.com/desmond-lartey/savana/blob/Fires/LICENSE"><img src="https://img.shields.io/github/license/desmond-lartey/savana" alt="License"></a>
   <a href="https://www.youtube.com/@desmondlartey31"><img src="https://img.shields.io/badge/YouTube-Tutorials-red" alt="YouTube"></a>
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=desmond-lartey.savana" alt="Visitors">
 </p>
 
 **Savanna land systems, their change, and what they mean for conservation —

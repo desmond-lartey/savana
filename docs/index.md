@@ -2,6 +2,10 @@
 
 <p align="center"><img src="assets/logo.png" alt="savana logo" width="160"></p>
 
+<p align="center">
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=desmond-lartey.savana" alt="Visitors">
+</p>
+
 **Savanna land systems, their change, and what they mean for conservation —
 as reproducible steps anyone can run on their own study area.**
 
